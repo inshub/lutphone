@@ -1,0 +1,102 @@
+import { Link } from "react-router-dom";
+
+import { BrandMark } from "@/components/layout/BrandMark";
+
+/**
+ * 页脚 (DESIGN footer)
+ * 白色表面, 多列链接, 底部法律行。
+ */
+export function Footer({ onBuy }: { onBuy: () => void }) {
+  return (
+    <footer className="bg-canvas border-hairline border-t">
+      <div className="container-edit py-16">
+        <div className="grid gap-10 md:grid-cols-4">
+          {/* 品牌 */}
+          <div className="md:col-span-1">
+            <div className="text-ink flex items-center gap-2 font-semibold">
+              <BrandMark />
+              LUTphone
+            </div>
+            <p className="text-body-md text-muted mt-4 leading-relaxed">
+              为 iPhone 影像创作者准备的 LUT 全库，覆盖 Apple Log 还原、富士色彩、经典胶片库存与日系电影色。
+            </p>
+          </div>
+
+          {/* 产品 */}
+          <div>
+            <h4 className="text-label-md text-ink mb-4">产品</h4>
+            <ul className="space-y-3">
+              <li>
+                <a href="#filters" className="text-body-md text-body hover:text-ink transition-colors">
+                  滤镜清单
+                </a>
+              </li>
+              <li>
+                <a href="/#how" className="text-body-md text-body hover:text-ink transition-colors">
+                  使用方法
+                </a>
+              </li>
+              <li>
+                <Link to="/blackmagic-camera-lut-guide" className="text-body-md text-body hover:text-ink transition-colors">
+                  Blackmagic 教程
+                </Link>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={onBuy}
+                  className="text-body-md text-body hover:text-ink transition-colors"
+                >
+                  购买卡密
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          {/* 支持 */}
+          <div>
+            <h4 className="text-label-md text-ink mb-4">支持</h4>
+            <ul className="space-y-3">
+              <li>
+                <a href="/#faq" className="text-body-md text-body hover:text-ink transition-colors">
+                  常见问题
+                </a>
+              </li>
+              <li>
+                <Link to="/download" className="text-body-md text-body hover:text-ink transition-colors">
+                  我的下载
+                </Link>
+              </li>
+              <li>
+                <a
+                  href="mailto:support@lutphone.example"
+                  className="text-body-md text-body hover:text-ink transition-colors"
+                >
+                  联系客服
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          {/* 法律 */}
+          <div>
+            <h4 className="text-label-md text-ink mb-4">条款</h4>
+            <ul className="space-y-3">
+              <li>
+                <span className="text-body-md text-muted">个人使用许可</span>
+              </li>
+              <li>
+                <span className="text-body-md text-muted">不支持退款</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="border-hairline text-muted mt-12 flex flex-col gap-2 border-t pt-6 text-xs md:flex-row md:items-center md:justify-between">
+          <p>© 2026 硅基Life工作室. 版权所有.</p>
+          <p>免责声明：本产品为独立数字 LUT 素材，部分素材资源来自互联网公开资料，仅用于学习交流与效果展示；如涉及侵权，请联系删除。</p>
+        </div>
+      </div>
+    </footer>
+  );
+}

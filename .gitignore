@@ -1,0 +1,37 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+*.tsbuildinfo
+
+# env
+.env
+.env.*
+!.env.example
+
+# generated source
+src/generated/static-entitlements.ts
+scripts/gen-card-keys.js
+
+# data (本地运行/运营生成, 不推送到公开 GitHub)
+data/db.json
+data/card-keys.json
+data/card-keys.example.json
+data/card-keys.txt
+data/card-keys-*.json
+data/card-keys-*.txt
+data/lutphone/v1/packages/
+data/lutphone/v1/luts/
+data/lutphone/v1/assets/
+docs/*
+
+# os
+.DS_Store
+Thumbs.db
+
+# editor
+.vscode/
+.idea/
+
+DESIGN.md

@@ -1,0 +1,322 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * 设计系统 · Airtable 编辑风 (Editorial Ink)
+ * 详见 DESIGN.md。核心特征:
+ *   - 白色画布 (canvas #fff) + 墨黑字 (ink #181d26) 为底色
+ *   - 主 CTA = 近黑实心 (primary #181d26), 次要 = 白描边
+ *   - 品牌张力来自全幅签名色卡 (coral / forest / dark / cream)
+ *   - 字体走 Inter (Haas Grotesk 的最佳开源替代), 展示字重不超过 500
+ *   - 章节统一 96px 垂直节奏, 卡片内边距按层级 16/24/32/48
+ *   - 圆角分层: lg(12) 主按钮与大签名卡, md(10) 内容卡, sm(6) 输入框
+ *   - 价格区独立子系统: Inter Display + pill 药丸按钮
+ */
+:root {
+  /* === 圆角分层 (DESIGN rounded) === */
+  --radius-xs: 2px; /* cookie / legal CTA */
+  --radius-sm: 6px; /* text input */
+  --radius-md: 10px; /* content / article cards */
+  --radius-lg: 12px; /* primary CTA + 签名卡 */
+  --radius-pill: 9999px; /* 价格区专用 */
+  --radius: var(--radius-lg);
+
+  /* === 品牌 & 表面 (DESIGN colors) === */
+  --canvas: #ffffff; /* 默认页面底色 */
+  --surface-soft: #f8fafc; /* 浅色特性卡 / 价格 featured */
+  --surface-strong: #e0e2e6; /* 浅灰 CTA banner */
+  --surface-dark: #181d26; /* 深色签名卡 */
+  --surface-dark-elevated: #1d1f25; /* 深色提升表面 */
+
+  --primary: #181d26; /* 近黑: 主 CTA 底色 + 展示标题色 */
+  --primary-active: #0d1218; /* 主按钮按下态 */
+  --on-primary: #ffffff; /* 主按钮 / 深色卡上的文字 */
+  --on-dark: #ffffff;
+
+  /* === 文字 (DESIGN colors) === */
+  --ink: #181d26; /* 最强文字: h1/h2 + 主按钮文字 */
+  --body: #333840; /* 默认正文 */
+  --muted: #41454d; /* 页脚链接 / 面包屑 / caption */
+  --hairline: #dddddd; /* 1px 边框: 输入框 / 表格分隔 / 次按钮描边 */
+  --border-strong: #9297a0; /* disabled 次按钮描边 */
+
+  /* === 签名卡表面 (DESIGN signature card surfaces) === */
+  --signature-coral: #aa2d00; /* 最大签名卡: 深珊瑚 */
+  --signature-forest: #0a2e0e; /* 深森林绿签名卡 */
+  --signature-cream: #f5e9d4; /* 奶油色 callout band */
+  --signature-peach: #fcab79; /* demo 卡暖色 */
+  --signature-mint: #a8d8c4; /* demo 卡薄荷 */
+  --signature-yellow: #f4d35e; /* demo 卡柠檬 */
+  --signature-mustard: #d9a441; /* demo 卡芥末 */
+
+  /* === 语义色 (DESIGN semantic) === */
+  --link: #1b61c9; /* 行内链接 / 锚文字 (非主按钮色!) */
+  --link-active: #1a3866;
+  --info: #254fad;
+  --info-border: #458fff; /* 聚焦输入框描边 */
+  --success: #006400;
+  --success-border: #39bf45;
+
+  /* === 价格子系统 (DESIGN pricing) === */
+  --pricing-ink: #1d1f25;
+
+  /* === 桥接 shadcn 语义命名 (兼容 UI 组件) === */
+  --background: var(--canvas);
+  --foreground: var(--body);
+  --card: var(--canvas);
+  --card-foreground: var(--ink);
+  --popover: var(--canvas);
+  --popover-foreground: var(--ink);
+  --primary-foreground: var(--on-primary);
+  --secondary: var(--surface-soft);
+  --secondary-foreground: var(--ink);
+  --muted-foreground: var(--muted);
+  --accent: var(--signature-coral);
+  --accent-foreground: var(--on-primary);
+  --destructive: #c03000;
+  --destructive-foreground: #ffffff;
+  --border: var(--hairline);
+  --input: var(--hairline);
+  --ring: var(--info-border);
+}
+
+@theme inline {
+  /* 圆角桥接 */
+  --radius-xs: var(--radius-xs);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-lg);
+  --radius-2xl: var(--radius-lg);
+  --radius-pill: var(--radius-pill);
+
+  /* 颜色桥接 -> 使 bg-canvas / text-ink / bg-signature-coral 等 utility 可用 */
+  --color-canvas: var(--canvas);
+  --color-surface-soft: var(--surface-soft);
+  --color-surface-strong: var(--surface-strong);
+  --color-surface-dark: var(--surface-dark);
+  --color-surface-dark-elevated: var(--surface-dark-elevated);
+
+  --color-primary: var(--primary);
+  --color-primary-active: var(--primary-active);
+  --color-on-primary: var(--on-primary);
+  --color-on-dark: var(--on-dark);
+
+  --color-ink: var(--ink);
+  --color-body: var(--body);
+  --color-muted: var(--muted);
+  --color-hairline: var(--hairline);
+  --color-border-strong: var(--border-strong);
+
+  --color-signature-coral: var(--signature-coral);
+  --color-signature-forest: var(--signature-forest);
+  --color-signature-cream: var(--signature-cream);
+  --color-signature-peach: var(--signature-peach);
+  --color-signature-mint: var(--signature-mint);
+  --color-signature-yellow: var(--signature-yellow);
+  --color-signature-mustard: var(--signature-mustard);
+
+  --color-link: var(--link);
+  --color-link-active: var(--link-active);
+  --color-info: var(--info);
+  --color-info-border: var(--info-border);
+  --color-success: var(--success);
+  --color-success-border: var(--success-border);
+
+  --color-pricing-ink: var(--pricing-ink);
+
+  /* shadcn 语义桥接 */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* 字体: Inter 作为 Haas Grotesk 的开源替代 (DESIGN Note on Font Substitutes) */
+  --font-sans:
+    "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue",
+    "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-display: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-canvas text-body;
+    font-family: var(--font-sans);
+    font-feature-settings: "rlig" 1, "calt" 1;
+    /* DESIGN: hero 故意留白, 无渐变无 mesh. body 不加装饰背景 */
+  }
+
+  ::selection {
+    background-color: var(--signature-cream);
+    color: var(--ink);
+  }
+
+  /* 章节垂直节奏: 96px 是 DESIGN 的通用常量 (spacing.section) */
+  .section-pad {
+    @apply px-6 py-24 md:px-8 lg:px-12;
+  }
+}
+
+@layer utilities {
+  /* === DESIGN typography 层级 ===
+     展示字重不超 500: emphasis 来自尺寸与色对比, 不靠加粗 */
+  .text-display-xl {
+    font-size: 48px;
+    line-height: 1.1;
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+  .text-display-lg {
+    font-size: 40px;
+    line-height: 1.2;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+  .text-display-md {
+    font-size: 32px;
+    line-height: 1.2;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+  .text-title-lg {
+    font-size: 24px;
+    line-height: 1.35;
+    font-weight: 400;
+    letter-spacing: 0.12px;
+  }
+  .text-title-md {
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+  .text-title-sm {
+    font-size: 18px;
+    line-height: 1.4;
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+  .text-label-md {
+    font-size: 16px;
+    line-height: 1.4;
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+  .text-body-md {
+    font-size: 14px;
+    line-height: 1.6;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+  .text-caption {
+    font-size: 14px;
+    line-height: 1.35;
+    font-weight: 500;
+    letter-spacing: 0.16px;
+  }
+
+  /* === 价格子系统字体 (Inter Display 中间字重 475) === */
+  .text-pricing-display {
+    font-family: var(--font-display);
+    font-size: 44.8px;
+    line-height: 1.1;
+    font-weight: 475;
+    letter-spacing: 0;
+  }
+  .text-pricing-section {
+    font-family: var(--font-display);
+    font-size: 28px;
+    line-height: 1.2;
+    font-weight: 475;
+    letter-spacing: 0;
+  }
+  .text-pricing-card-title {
+    font-family: var(--font-display);
+    font-size: 20px;
+    line-height: 1.3;
+    font-weight: 475;
+    letter-spacing: 0;
+  }
+
+  /* 响应式: 移动端展示字缩小一档 */
+  @media (max-width: 767px) {
+    .text-display-xl {
+      font-size: 34px;
+    }
+    .text-display-lg {
+      font-size: 30px;
+    }
+    .text-display-md {
+      font-size: 26px;
+    }
+    .text-pricing-display {
+      font-size: 36px;
+    }
+  }
+
+  /* 容器: ~1280px 居中, 48px 横向呼吸 (DESIGN Grid & Container) */
+  .container-edit {
+    @apply mx-auto w-full max-w-[1280px] px-6 md:px-8 lg:px-12;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* accordion 展开收起动画 (radix accordion 需要) */
+@layer utilities {
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+  .animate-accordion-down {
+    animation: accordion-down 0.2s ease-out;
+  }
+  .animate-accordion-up {
+    animation: accordion-up 0.2s ease-out;
+  }
+}
