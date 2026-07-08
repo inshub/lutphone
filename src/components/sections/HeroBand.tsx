@@ -57,7 +57,7 @@ export function HeroBand({ onBuy }: { onBuy: () => void }) {
         <div className="mt-16 overflow-hidden rounded-lg border border-hairline shadow-sm">
           <div className="relative aspect-[16/9] min-h-[320px] bg-surface-dark">
             <img
-              src="http://www.blackmagicdesign.com/images/products/blackmagiccamera/techspecs/hero/blackmagiccameraios-xl.jpg"
+              src="https://images.blackmagicdesign.com/images/products/blackmagiccamera/techspecs/hero/blackmagiccameraios-xl.jpg"
               alt="Professional video editing and color grading workspace"
               className="block h-full w-full object-cover"
             />
