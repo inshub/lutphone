@@ -69,7 +69,7 @@ export function Footer({ onBuy }: { onBuy: () => void }) {
               </li>
               <li>
                 <a
-                  href="mailto:support@lutphone.example"
+                  href="mailto:85727637@qq.com"
                   className="text-body-md text-body hover:text-ink transition-colors"
                 >
                   联系客服
@@ -93,7 +93,19 @@ export function Footer({ onBuy }: { onBuy: () => void }) {
         </div>
 
         <div className="border-hairline text-muted mt-12 flex flex-col gap-2 border-t pt-6 text-xs md:flex-row md:items-center md:justify-between">
-          <p>© 2026 硅基Life工作室. 版权所有.</p>
+          <p>
+            © 2026
+            {" "}
+            <a
+              href="https://www.lifemap.ren/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-ink underline underline-offset-2 transition-colors"
+            >
+              硅基Life工作室
+            </a>
+            . 版权所有.
+          </p>
           <p>免责声明：本产品为独立数字 LUT 素材，部分素材资源来自互联网公开资料，仅用于学习交流与效果展示；如涉及侵权，请联系删除。</p>
         </div>
       </div>

@@ -12,6 +12,7 @@ import {
   loadStoredStaticAssets,
   unlockStaticCardKey,
 } from "@/lib/staticUnlock";
+import { buildProductUrl, recordEvent } from "@/lib/attribution";
 
 /**
  * 静态卡密解锁 hook
@@ -41,7 +42,7 @@ export function useRedemption(onRedeemed?: (res: RedeemResponse) => void) {
   // 卡密商品页 URL (可通过 Vite 环境变量覆盖, 否则用后端默认)
   const productUrl = useMemo(
     () =>
-      import.meta.env.VITE_CARD_PRODUCT_URL || "https://catfk.com/item/q3r1fa",
+      buildProductUrl(import.meta.env.VITE_CARD_PRODUCT_URL || "https://catfk.com/item/q3r1fa"),
     [],
   );
 
@@ -61,6 +62,7 @@ export function useRedemption(onRedeemed?: (res: RedeemResponse) => void) {
         window.localStorage.setItem(DOWNLOAD_TOKEN_KEY, res.token);
         setToken(res.token);
         setAssets(res.assets);
+        recordEvent("card_redeemed");
 
         if (res.alreadyRedeemed) {
           toast.message("该卡密已在本机解锁，已为你重新打开下载。");

@@ -9,6 +9,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { recordEvent } from "@/lib/attribution";
 
 interface RedeemDialogProps {
   open: boolean;
@@ -65,6 +66,7 @@ export function RedeemDialog({
         {/* 前往购买 */}
         <a
           href={productUrl}
+          onClick={() => recordEvent("purchase_click")}
           target="_blank"
           rel="noopener noreferrer"
           className="text-ink border-hairline bg-canvas hover:border-ink/30 flex items-center justify-center gap-2 rounded-lg border px-6 py-3 text-base font-medium transition-colors"

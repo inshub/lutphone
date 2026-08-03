@@ -19,6 +19,13 @@ export default defineConfig({
     outDir: "dist",
     sourcemap: false,
     rollupOptions: {
+      input: {
+        main: fileURLToPath(new URL("./index.html", import.meta.url)),
+        blackmagicLutGuide: fileURLToPath(
+          new URL("./blackmagic-camera-lut-guide/index.html", import.meta.url),
+        ),
+        download: fileURLToPath(new URL("./download/index.html", import.meta.url)),
+      },
       output: {
         // vendor 分包: 框架与 UI 库变动少, 独立成 chunk 利于浏览器长期缓存,
         // 业务代码变更时回访者无需重下这些稳定的第三方库。
