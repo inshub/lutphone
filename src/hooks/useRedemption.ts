@@ -42,7 +42,7 @@ export function useRedemption(onRedeemed?: (res: RedeemResponse) => void) {
   // 卡密商品页 URL (可通过 Vite 环境变量覆盖, 否则用后端默认)
   const productUrl = useMemo(
     () =>
-      buildProductUrl(import.meta.env.VITE_CARD_PRODUCT_URL || "https://catfk.com/item/q3r1fa"),
+      buildProductUrl(import.meta.env.VITE_CARD_PRODUCT_URL || "https://shop.lifemap.ren/products/apple-lut"),
     [],
   );
 
