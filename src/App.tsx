@@ -8,6 +8,22 @@ import { Toaster } from "@/components/ui/sonner";
 const DownloadPage = lazy(() => import("@/pages/DownloadPage"));
 const BlackmagicLutGuidePage = lazy(() => import("@/pages/BlackmagicLutGuidePage"));
 
+/** 懒加载页面的占位: 导航高度 + 标题/段落骨架, 避免白屏与布局跳动 */
+function PageSkeleton() {
+  return (
+    <div className="min-h-screen bg-canvas" aria-busy="true" aria-label="页面加载中">
+      <div className="border-hairline h-16 border-b" />
+      <div className="container-edit animate-pulse py-16">
+        <div className="bg-surface-soft h-4 w-24 rounded" />
+        <div className="bg-surface-soft mt-6 h-10 w-2/3 max-w-md rounded" />
+        <div className="bg-surface-soft mt-4 h-4 w-full max-w-xl rounded" />
+        <div className="bg-surface-soft mt-2 h-4 w-5/6 max-w-lg rounded" />
+        <div className="bg-surface-soft mt-10 aspect-[16/9] w-full rounded-lg" />
+      </div>
+    </div>
+  );
+}
+
 function HashScroller() {
   const { hash, pathname } = useLocation();
 
@@ -36,9 +52,7 @@ export default function App() {
           element={
             <Suspense
               fallback={
-                <div className="text-body text-muted flex min-h-screen items-center justify-center bg-canvas">
-                  加载中…
-                </div>
+                <PageSkeleton />
               }
             >
               <DownloadPage />
@@ -50,9 +64,7 @@ export default function App() {
           element={
             <Suspense
               fallback={
-                <div className="text-body text-muted flex min-h-screen items-center justify-center bg-canvas">
-                  加载中…
-                </div>
+                <PageSkeleton />
               }
             >
               <BlackmagicLutGuidePage />

@@ -13,6 +13,7 @@ import App from "@/App";
 import { FAQS } from "@/components/sections/FaqSection";
 import { GUIDE_STEPS } from "@/pages/BlackmagicLutGuidePage";
 import { TOTAL_LUT_COUNT } from "@/lib/luts";
+import { PRICE } from "@/lib/pricing";
 
 const SITE = "https://lut.inshub.cn";
 const OG_IMAGE = `${SITE}/og-cover.jpg`;
@@ -65,7 +66,7 @@ export function jsonLd(url: string): Record<string, unknown> {
           category: "调色 LUT / 数字素材",
           offers: {
             "@type": "Offer",
-            price: "9.90",
+            price: Number(PRICE).toFixed(2),
             priceCurrency: "CNY",
             availability: "https://schema.org/InStock",
             url: `${SITE}/#pricing`,

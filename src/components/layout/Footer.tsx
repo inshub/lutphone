@@ -8,7 +8,7 @@ import { BrandMark } from "@/components/layout/BrandMark";
  */
 export function Footer({ onBuy }: { onBuy: () => void }) {
   return (
-    <footer className="bg-canvas border-hairline border-t">
+    <footer id="site-footer" className="bg-canvas border-hairline border-t">
       <div className="container-edit py-16">
         <div className="grid gap-10 md:grid-cols-4">
           {/* 品牌 */}
@@ -32,11 +32,6 @@ export function Footer({ onBuy }: { onBuy: () => void }) {
                 </a>
               </li>
               <li>
-                <a href="/#how" className="text-body-md text-body hover:text-ink transition-colors">
-                  使用方法
-                </a>
-              </li>
-              <li>
                 <Link to="/blackmagic-camera-lut-guide/" className="text-body-md text-body hover:text-ink transition-colors">
                   Blackmagic 教程
                 </Link>
@@ -45,9 +40,9 @@ export function Footer({ onBuy }: { onBuy: () => void }) {
                 <button
                   type="button"
                   onClick={onBuy}
-                  className="text-body-md text-body hover:text-ink transition-colors"
+                  className="text-body-md text-body hover:text-ink cursor-pointer transition-colors"
                 >
-                  购买卡密
+                  购买全库
                 </button>
               </li>
             </ul>
@@ -83,10 +78,14 @@ export function Footer({ onBuy }: { onBuy: () => void }) {
             <h2 className="text-label-md text-ink mb-4">条款</h2>
             <ul className="space-y-3">
               <li>
-                <span className="text-body-md text-muted">个人使用许可</span>
+                <a href="/#faq" className="text-body-md text-body hover:text-ink transition-colors">
+                  个人使用许可
+                </a>
               </li>
               <li>
-                <span className="text-body-md text-muted">不支持退款</span>
+                <a href="/#faq" className="text-body-md text-body hover:text-ink transition-colors">
+                  退款说明
+                </a>
               </li>
             </ul>
           </div>

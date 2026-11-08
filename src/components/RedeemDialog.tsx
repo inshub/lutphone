@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
-import { ExternalLink, KeyRound, Loader2, Package } from "lucide-react";
+import { AlertCircle, ClipboardPaste, ExternalLink, Info, KeyRound, Loader2 } from "lucide-react";
 
 import {
   Dialog,
@@ -9,113 +9,215 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { BrandMark } from "@/components/layout/BrandMark";
 import { recordEvent } from "@/lib/attribution";
+import { isInAppBrowser } from "@/lib/env";
+import { LUT_COLLECTIONS, TOTAL_LUT_COUNT } from "@/lib/luts";
+import { ORIGINAL_PRICE, PRICE } from "@/lib/pricing";
+import { cn } from "@/lib/utils";
 
 interface RedeemDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   redeeming: boolean;
+  error?: string | null;
+  onClearError?: () => void;
   productUrl: string;
   onConfirm: (cardKey: string) => void;
 }
 
 /**
- * 静态卡密解锁弹窗
- * 结构: 商品信息卡 -> 前往购买按钮 -> 卡密输入框 -> 解锁按钮
+ * 卡密解锁弹窗 · 两步式
+ * ① 去购买 (新标签页) -> ② 回来粘贴卡密
+ * - 从购买页切回本页时自动聚焦输入框并提示
+ * - "粘贴" 按钮直接读剪贴板 (被拒绝时退化为聚焦输入框)
+ * - 错误就地显示在输入框下方
  */
 export function RedeemDialog({
   open,
   onOpenChange,
   redeeming,
+  error,
+  onClearError,
   productUrl,
   onConfirm,
 }: RedeemDialogProps) {
   const [cardKey, setCardKey] = useState("");
+  const [wentToBuy, setWentToBuy] = useState(false);
+  const [inApp, setInApp] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    setInApp(isInAppBrowser());
+  }, []);
+
+  // 用户从购买页切回: 聚焦输入框, 方便直接粘贴
+  useEffect(() => {
+    if (!open || !wentToBuy) return;
+    const onVisible = () => {
+      if (document.visibilityState === "visible") inputRef.current?.focus();
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    return () => document.removeEventListener("visibilitychange", onVisible);
+  }, [open, wentToBuy]);
+
+  const updateKey = (value: string) => {
+    setCardKey(value.toUpperCase());
+    if (error) onClearError?.();
+  };
+
+  const pasteFromClipboard = async () => {
+    try {
+      const text = await navigator.clipboard.readText();
+      if (text.trim()) updateKey(text.trim());
+    } catch {
+      // 权限被拒或不支持: 交给系统长按粘贴
+    }
+    inputRef.current?.focus();
+  };
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     onConfirm(cardKey);
   };
 
+  const step2Active = wentToBuy || cardKey.length > 0;
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <p className="text-caption text-muted uppercase tracking-[0.18em]">
-            卡密解锁
-          </p>
-          <DialogTitle>购买卡密后解锁全部 LUTs</DialogTitle>
-          <DialogDescription className="sr-only">
-            前往商品页购买卡密，回到本页输入卡密以解锁 58 款 LUT 全库下载。
+          <DialogTitle>解锁 LUTphone 完整全库</DialogTitle>
+          <DialogDescription>
+            两步完成：购买卡密，回到这里粘贴解锁。
           </DialogDescription>
         </DialogHeader>
 
-        {/* 商品信息卡 */}
+        {/* 商品信息 */}
         <div className="bg-surface-soft border-hairline flex items-center gap-4 rounded-md border p-4">
-          <div className="bg-canvas border-hairline grid size-20 shrink-0 place-items-center rounded-md border">
-            <Package className="text-primary size-10" />
-          </div>
-          <div className="min-w-0">
+          <BrandMark className="size-14 shrink-0" />
+          <div className="min-w-0 flex-1">
             <strong className="text-label-md text-ink block">LUTphone 完整全库</strong>
-            <p className="text-body-md text-muted mt-1 leading-relaxed">
-              58 款 LUT · 6 个系列 · 本机解锁 · 永久使用
+            <p className="text-muted mt-0.5 text-sm">
+              {TOTAL_LUT_COUNT} 款 LUT · {LUT_COLLECTIONS.length} 个系列 · 永久使用
             </p>
+          </div>
+          <div className="shrink-0 text-right">
+            <p className="text-ink text-xl font-medium tabular-nums">¥{PRICE}</p>
+            <p className="text-muted text-xs line-through">¥{ORIGINAL_PRICE}</p>
           </div>
         </div>
 
-        {/* 前往购买 */}
-        <a
-          href={productUrl}
-          onClick={() => recordEvent("purchase_click")}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-ink border-hairline bg-canvas hover:border-ink/30 flex items-center justify-center gap-2 rounded-lg border px-6 py-3 text-base font-medium transition-colors"
-        >
-          <ExternalLink className="size-4" />
-          前往购买卡密
-        </a>
-
-        {/* 卡密输入表单 */}
-        <form className="space-y-3" onSubmit={handleSubmit}>
-          <div className="space-y-2">
-            <label className="text-label-md text-ink" htmlFor="cardKey">
-              已购买卡密
-            </label>
-            <div className="relative">
-              <KeyRound className="text-muted pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2" />
-              <input
-                id="cardKey"
-                value={cardKey}
-                onChange={(event) => setCardKey(event.target.value)}
-                className="border-hairline placeholder:text-muted text-ink focus:border-info-border focus:ring-info-border/50 selection:bg-primary selection:text-on-primary h-11 w-full rounded-sm border bg-canvas py-3 pr-4 pl-9 text-sm shadow-xs outline-none transition-[color,box-shadow] focus:ring-[3px]"
-                placeholder="粘贴卡密，如 LUT-XXXX-XXXX"
-                autoComplete="one-time-code"
-                autoCapitalize="characters"
-                spellCheck={false}
-              />
+        <ol className="space-y-5">
+          {/* Step 1 */}
+          <li className="flex gap-3">
+            <StepDot n={1} done={wentToBuy} />
+            <div className="min-w-0 flex-1">
+              <p className="text-label-md text-ink">还没有卡密？先去购买</p>
+              <a
+                href={productUrl}
+                onClick={() => {
+                  recordEvent("purchase_click");
+                  setWentToBuy(true);
+                }}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-ink border-hairline bg-canvas hover:border-ink/30 hover:bg-surface-soft mt-2 flex min-h-12 items-center justify-center gap-2 rounded-lg border px-6 text-base font-medium transition-colors"
+              >
+                前往购买 · 微信 / 支付宝
+                <ExternalLink className="size-4" />
+              </a>
+              {wentToBuy && (
+                <p className="text-muted mt-2 text-sm">已在新页面打开。付款后复制卡密，回到这里粘贴。</p>
+              )}
             </div>
-          </div>
+          </li>
 
-          <button
-            type="submit"
-            disabled={redeeming}
-            className="bg-primary text-on-primary flex w-full items-center justify-center gap-2 rounded-lg px-6 py-4 text-base font-medium shadow-sm transition-all enabled:active:bg-primary-active enabled:active:scale-[0.98] disabled:opacity-50"
-          >
-            {redeeming ? (
-              <>
-                <Loader2 className="size-4 animate-spin" />
-                解锁中…
-              </>
-            ) : (
-              "解锁全部下载"
-            )}
-          </button>
-        </form>
+          {/* Step 2 */}
+          <li className="flex gap-3">
+            <StepDot n={2} active={step2Active} />
+            <form className="min-w-0 flex-1" onSubmit={handleSubmit} noValidate>
+              <label className="text-label-md text-ink" htmlFor="cardKey">
+                粘贴卡密解锁
+              </label>
+              <div className="relative mt-2">
+                <KeyRound className="text-muted pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2" />
+                <input
+                  ref={inputRef}
+                  id="cardKey"
+                  value={cardKey}
+                  onChange={(event) => updateKey(event.target.value)}
+                  aria-invalid={Boolean(error)}
+                  aria-describedby={error ? "cardKey-error" : undefined}
+                  className={cn(
+                    "placeholder:text-muted/70 text-ink h-12 w-full rounded-sm border bg-canvas py-3 pr-20 pl-9 font-mono text-[15px] tracking-wide shadow-xs outline-none transition-[color,box-shadow] focus:ring-[3px]",
+                    error
+                      ? "border-destructive focus:ring-destructive/20"
+                      : "border-hairline focus:border-info-border focus:ring-info-border/50",
+                  )}
+                  placeholder="LUT-XXXX-XXXX"
+                  autoComplete="one-time-code"
+                  autoCapitalize="characters"
+                  spellCheck={false}
+                  enterKeyHint="done"
+                />
+                <button
+                  type="button"
+                  onClick={pasteFromClipboard}
+                  className="text-ink hover:bg-surface-soft absolute top-1/2 right-1.5 flex h-9 -translate-y-1/2 cursor-pointer items-center gap-1 rounded-sm px-2.5 text-sm font-medium"
+                >
+                  <ClipboardPaste className="size-4" />
+                  粘贴
+                </button>
+              </div>
+              {error && (
+                <p id="cardKey-error" role="alert" className="text-destructive mt-2 flex items-start gap-1.5 text-sm">
+                  <AlertCircle className="mt-0.5 size-4 shrink-0" />
+                  {error}
+                </p>
+              )}
 
-        <p className="text-body-md text-muted leading-relaxed">
-          解锁状态会保存在本机浏览器，方便随时回来下载。静态站点不会联网校验卡密。
-        </p>
+              <button
+                type="submit"
+                disabled={redeeming || !cardKey.trim()}
+                className="bg-primary text-on-primary hover:bg-primary/88 mt-3 flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-lg px-6 text-base font-medium shadow-sm transition-all enabled:active:scale-[0.98] enabled:active:bg-primary-active disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                {redeeming ? (
+                  <>
+                    <Loader2 className="size-4 animate-spin" />
+                    解锁中…
+                  </>
+                ) : (
+                  "解锁全部下载"
+                )}
+              </button>
+            </form>
+          </li>
+        </ol>
+
+        <div className="bg-surface-soft text-muted flex gap-2 rounded-md p-3 text-xs leading-relaxed">
+          <Info className="mt-px size-4 shrink-0" />
+          <p>
+            {inApp
+              ? "检测到你在 App 内置浏览器中：解锁后请点右上角「···」选择在浏览器打开再下载，否则 zip 可能无法保存。"
+              : "解锁状态保存在当前浏览器。换设备或清除浏览数据后，重新输入同一卡密即可。"}
+          </p>
+        </div>
       </DialogContent>
     </Dialog>
+  );
+}
+
+function StepDot({ n, done, active }: { n: number; done?: boolean; active?: boolean }) {
+  return (
+    <span
+      className={cn(
+        "mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full text-xs font-medium tabular-nums",
+        done || active ? "bg-ink text-on-dark" : "bg-surface-soft text-muted border-hairline border",
+      )}
+      aria-hidden
+    >
+      {done ? "✓" : n}
+    </span>
   );
 }

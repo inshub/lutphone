@@ -4,13 +4,22 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 
 /**
  * FAQ (DESIGN feature-card-tabbed 风格)
  * 浅色 surface-soft 背景, accordion 问答列表。
  * 章节节奏: 价格 -> 白 FAQ (回落)。
  */
-export const FAQS = [
+export interface FaqItem {
+  q: string;
+  a: string;
+  /** 可选: 答案后附的站内链接 */
+  link?: { to: string; label: string };
+}
+
+export const FAQS: FaqItem[] = [
   {
     q: "什么是 LUT？它能做什么？",
     a: "LUT（Look-Up Table，查找表）是一种色彩映射文件，能把画面从一个色彩空间转换到另一个。LUTphone 覆盖 Apple Log 还原、Rec.709 普通素材、富士胶片模拟、经典胶片库存和日系电影色。",
@@ -18,6 +27,11 @@ export const FAQS = [
   {
     q: "支持哪些设备和拍摄格式？",
     a: "支持 iPhone 15 Pro 及以上机型的 Apple Log 视频，以及 iPhone 16 系列的 ProRAW 照片。.cube 格式是行业通用标准，可在 DaVinci Resolve、Premiere Pro、Final Cut Pro、LumaFusion 等主流剪辑软件中使用。",
+  },
+  {
+    q: "怎么导入到剪映、Blackmagic Camera 等 App？",
+    a: "解压 zip 得到 .cube 文件后：剪映专业版在「调节 → LUT → 导入」；LumaFusion 在「特效 → 颜色 → LUT」导入后拖到片段；DaVinci Resolve 在调色页节点右键「LUT → 浏览」；Blackmagic Camera 可以拍摄时直接加载 LUT 监看或录进视频，步骤见图文教程。",
+    link: { to: "/blackmagic-camera-lut-guide/", label: "Blackmagic Camera 导入 LUT 图文教程" },
   },
   {
     q: "卡密怎么使用？",
@@ -45,10 +59,8 @@ export function FaqSection() {
   return (
     <section id="faq" className="section-pad bg-canvas">
       <div className="container-edit">
-        <div className="mx-auto mb-16 max-w-2xl text-center">
-          <p className="text-caption text-muted mb-4 uppercase tracking-wider">
-            常见问题
-          </p>
+        <div className="mx-auto mb-12 max-w-2xl text-center">
+          <p className="eyebrow mb-4">常见问题</p>
           <h2 className="text-display-md text-ink">你可能想知道的</h2>
         </div>
 
@@ -57,7 +69,18 @@ export function FaqSection() {
             {FAQS.map((faq, idx) => (
               <AccordionItem key={idx} value={`item-${idx}`}>
                 <AccordionTrigger>{faq.q}</AccordionTrigger>
-                <AccordionContent forceMount>{faq.a}</AccordionContent>
+                <AccordionContent forceMount>
+                  {faq.a}
+                  {faq.link && (
+                    <Link
+                      to={faq.link.to}
+                      className="text-link mt-3 flex w-fit items-center gap-1 underline-offset-4 hover:underline"
+                    >
+                      {faq.link.label}
+                      <ArrowRight className="size-4" />
+                    </Link>
+                  )}
+                </AccordionContent>
               </AccordionItem>
             ))}
           </Accordion>

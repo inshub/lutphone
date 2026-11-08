@@ -151,7 +151,8 @@
     "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
     Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue",
     "PingFang SC", "Microsoft YaHei", sans-serif;
-  --font-display: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
 }
 
 @layer base {
@@ -171,14 +172,26 @@
     /* DESIGN: hero 故意留白, 无渐变无 mesh. body 不加装饰背景 */
   }
 
+  /* 键盘焦点: 全站统一可见焦点环 (鼠标点击不显示) */
+  :where(a, button, [role="button"], input, summary):focus-visible {
+    outline: 2px solid var(--info-border);
+    outline-offset: 2px;
+  }
+
+  /* 锚点跳转时避开 64px 吸顶导航 */
+  [id] {
+    scroll-margin-top: 80px;
+  }
+
   ::selection {
     background-color: var(--signature-cream);
     color: var(--ink);
   }
 
   /* 章节垂直节奏: 96px 是 DESIGN 的通用常量 (spacing.section) */
+  /* 横向留白统一交给 .container-edit, 避免双重内边距 (移动端曾两侧各缩进 48px) */
   .section-pad {
-    @apply px-6 py-24 md:px-8 lg:px-12;
+    @apply py-16 md:py-24;
   }
 }
 
@@ -274,9 +287,28 @@
     .text-display-md {
       font-size: 26px;
     }
+    .text-title-md {
+      font-size: 17px;
+    }
     .text-pricing-display {
       font-size: 36px;
     }
+  }
+
+  /* 横向滑动容器隐藏滚动条 (移动端画廊) */
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* 中文小标题: 不做大写与字距拉伸 (仅拉丁文使用 uppercase tracking) */
+  .eyebrow {
+    font-size: 14px;
+    line-height: 1.35;
+    font-weight: 500;
+    color: var(--muted);
   }
 
   /* 容器: ~1280px 居中, 48px 横向呼吸 (DESIGN Grid & Container) */

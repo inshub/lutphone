@@ -4,6 +4,7 @@ import { Menu, X } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { BrandMark } from "@/components/layout/BrandMark";
+import { PRICE } from "@/lib/pricing";
 
 type NavLink =
   | { type: "anchor"; href: string; label: string }
@@ -11,7 +12,6 @@ type NavLink =
 
 const NAV_LINKS: NavLink[] = [
   { type: "anchor", href: "/#filters", label: "滤镜" },
-  { type: "anchor", href: "/#how", label: "使用方法" },
   { type: "route", to: "/blackmagic-camera-lut-guide/", label: "教程" },
   { type: "anchor", href: "/#pricing", label: "价格" },
   { type: "anchor", href: "/#faq", label: "常见问题" },
@@ -25,11 +25,17 @@ const NAV_LINKS: NavLink[] = [
 export function TopNav({ onBuy }: { onBuy: () => void }) {
   const [open, setOpen] = useState(false);
 
-  // 菜单打开时锁滚动
+  // 菜单打开时锁滚动 + Esc 关闭
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
     };
   }, [open]);
 
@@ -76,9 +82,9 @@ export function TopNav({ onBuy }: { onBuy: () => void }) {
           <button
             type="button"
             onClick={onBuy}
-            className="bg-primary text-on-primary rounded-lg px-5 py-2.5 text-sm font-medium shadow-sm transition-all active:bg-primary-active active:scale-[0.98]"
+            className="bg-primary text-on-primary hover:bg-primary/88 cursor-pointer rounded-lg px-5 py-2.5 text-sm font-medium shadow-sm transition-all active:bg-primary-active active:scale-[0.98]"
           >
-            购买卡密
+            ¥{PRICE} 购买
           </button>
         </div>
 
@@ -163,7 +169,7 @@ export function TopNav({ onBuy }: { onBuy: () => void }) {
             }}
             className="bg-primary text-on-primary flex min-h-12 w-full items-center justify-center rounded-lg px-5 py-3 text-base font-medium transition active:scale-[0.98] active:bg-primary-active"
           >
-            购买卡密
+            ¥{PRICE} 获取全库
           </button>
         </div>
       </div>

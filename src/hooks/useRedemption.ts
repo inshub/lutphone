@@ -33,6 +33,8 @@ export interface RedemptionState {
 export function useRedemption(onRedeemed?: (res: RedeemResponse) => void) {
   const [open, setOpen] = useState(false);
   const [redeeming, setRedeeming] = useState(false);
+  /** 解锁失败原因: 在弹窗输入框下方就地展示, 比 toast 更不容易错过 */
+  const [error, setError] = useState<string | null>(null);
   const [assets, setAssets] = useState<LutAssetItem[]>([]);
   const [token, setToken] = useState<string | null>(() => {
     if (typeof window === "undefined") return null;
@@ -46,14 +48,19 @@ export function useRedemption(onRedeemed?: (res: RedeemResponse) => void) {
     [],
   );
 
-  const openRedeem = useCallback(() => setOpen(true), []);
+  const openRedeem = useCallback(() => {
+    setError(null);
+    setOpen(true);
+  }, []);
+  const clearError = useCallback(() => setError(null), []);
 
   const redeem = useCallback(
     async (cardKey: string) => {
       if (!cardKey.trim()) {
-        toast.error("请输入购买后收到的卡密。");
+        setError("请先粘贴购买后收到的卡密。");
         return;
       }
+      setError(null);
       setRedeeming(true);
       try {
         const res = await unlockStaticCardKey(cardKey);
@@ -76,8 +83,8 @@ export function useRedemption(onRedeemed?: (res: RedeemResponse) => void) {
         const message = (error as Error).message;
         const friendly = /卡密|无效|已被使用|不可用/.test(message)
           ? message
-          : "卡密解锁失败，请稍后重试。";
-        toast.error(friendly);
+          : "卡密解锁失败，请检查是否完整复制后重试。";
+        setError(friendly);
       } finally {
         setRedeeming(false);
       }
@@ -109,6 +116,8 @@ export function useRedemption(onRedeemed?: (res: RedeemResponse) => void) {
     open,
     setOpen,
     redeeming,
+    error,
+    clearError,
     assets,
     token,
     productUrl,

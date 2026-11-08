@@ -5,20 +5,20 @@ import { TopNav } from "@/components/layout/TopNav";
 import { Footer } from "@/components/layout/Footer";
 import { HeroBand } from "@/components/sections/HeroBand";
 import { LogoStrip } from "@/components/sections/LogoStrip";
-import { BeforeAfter } from "@/components/sections/BeforeAfter";
 import { FilterGallery } from "@/components/sections/FilterGallery";
 import { SignatureDarkCTA } from "@/components/sections/SignatureDarkCTA";
-import { HowItWorks } from "@/components/sections/HowItWorks";
 import { PricingBand } from "@/components/sections/PricingBand";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { RedeemDialog } from "@/components/RedeemDialog";
+import { MobileBuyBar } from "@/components/MobileBuyBar";
 import { useRedemption } from "@/hooks/useRedemption";
 
 /**
  * 落地页 (/)
- * 章节节奏 (遵循 DESIGN.md 推荐的 signature card 节奏):
- *   白 hero -> 设备 logo 条 -> 珊瑚签名对比卡 -> 白画廊
- *   -> 深色 CTA -> 步骤 -> 价格(soft) -> 白 FAQ -> footer
+ * 章节节奏: 先给证据, 再讲方法, 最后成交
+ *   hero(对比滑块) -> 兼容条 -> 系列浏览 -> 深色 "LUT≠滤镜" 卡
+ *   -> 价格 -> FAQ(含 App 导入说明) -> footer
+ *   原 "使用方法" 区块已移除: 购买流程由兑换弹窗两步引导, App 导入并入 FAQ。
  */
 export default function LandingPage() {
   const navigate = useNavigate();
@@ -41,20 +41,21 @@ export default function LandingPage() {
       <main className="flex-1">
         <HeroBand onBuy={redemption.openRedeem} />
         <LogoStrip />
-        <BeforeAfter />
         <FilterGallery onBuy={redemption.openRedeem} />
-        <SignatureDarkCTA onBuy={redemption.openRedeem} />
-        <HowItWorks onBuy={redemption.openRedeem} />
+        <SignatureDarkCTA />
         <PricingBand onBuy={redemption.openRedeem} />
         <FaqSection />
       </main>
 
       <Footer onBuy={redemption.openRedeem} />
+      <MobileBuyBar onBuy={redemption.openRedeem} />
 
       <RedeemDialog
         open={redemption.open}
         onOpenChange={redemption.setOpen}
         redeeming={redemption.redeeming}
+        error={redemption.error}
+        onClearError={redemption.clearError}
         productUrl={redemption.productUrl}
         onConfirm={redemption.redeem}
       />
