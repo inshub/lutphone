@@ -48,7 +48,7 @@ export const LUT_COLLECTIONS: LutCollection[] = [
     swatch: "var(--surface-strong)",
     imageUrl:
       "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=900&h=1200&crop=entropy&q=82",
-    imageAlt: "Video editing timeline and color grading workspace",
+    imageAlt: "Apple Log 还原 LUT：剪辑时间线与调色工作台",
     highlights: ["Rec.709", "Nature", "Fuji 3513", "Kodak 2383 D60", "WDR"],
     items: [
       {
@@ -94,7 +94,7 @@ export const LUT_COLLECTIONS: LutCollection[] = [
     swatch: "var(--signature-coral)",
     imageUrl:
       "https://images.unsplash.com/photo-1493804714600-6edb1cd93080?auto=format&fit=crop&w=900&h=1200&crop=entropy&q=82",
-    imageAlt: "Hand holding a vintage film camera against a blue sky",
+    imageAlt: "富士胶片模拟 LUT：蓝天下手持复古胶片相机",
     highlights: ["Provia", "Velvia", "Astia", "Classic Chrome", "Reala ACE"],
     items: [
       {
@@ -170,7 +170,7 @@ export const LUT_COLLECTIONS: LutCollection[] = [
     swatch: "var(--signature-mint)",
     imageUrl:
       "https://images.unsplash.com/photo-1516961642265-531546e84af2?auto=format&fit=crop&w=900&h=1200&crop=entropy&q=82",
-    imageAlt: "Black and gray camera on a clean surface",
+    imageAlt: "富士 Rec.709 LUT：桌面上的黑灰色相机",
     highlights: ["Eterna", "Acros", "Classic Neg.", "PRO Neg.Std", "Eterna BB"],
     items: [
       {
@@ -246,7 +246,7 @@ export const LUT_COLLECTIONS: LutCollection[] = [
     swatch: "var(--signature-yellow)",
     imageUrl:
       "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=900&h=1200&crop=entropy&q=82",
-    imageAlt: "Vintage instant camera on a yellow background",
+    imageAlt: "经典胶片 LUT：黄色背景前的拍立得相机",
     highlights: ["Kodak Portra", "Kodak Gold", "Fuji Pro400H", "Agfa", "Polaroid"],
     items: [
       {
@@ -400,7 +400,7 @@ export const LUT_COLLECTIONS: LutCollection[] = [
     swatch: "var(--signature-peach)",
     imageUrl:
       "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&h=1200&crop=entropy&q=82",
-    imageAlt: "Warm cinematic outdoor scene near water and trees",
+    imageAlt: "日系电影色 LUT：水边树下的温暖电影感画面",
     highlights: ["柔光", "低饱和", "清冷肤色", "生活片段", "青春叙事"],
     items: [
       {
@@ -452,7 +452,7 @@ export const LUT_COLLECTIONS: LutCollection[] = [
     swatch: "var(--surface-dark)",
     imageUrl:
       "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&h=1200&crop=entropy&q=82",
-    imageAlt: "Colorful concert lights and a crowd for stylized footage",
+    imageAlt: "Kodak 实验色彩 LUT：演唱会彩色灯光与人群",
     highlights: ["Red Black", "Blue Black", "Yellow Black", "Gray Black"],
     items: [
       {
@@ -495,7 +495,7 @@ export const DOWNLOAD_PACKAGES: DownloadPackage[] = [
     swatch: "linear-gradient(135deg, var(--signature-coral), var(--signature-mint))",
     imageUrl:
       "https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=900&h=1200&crop=entropy&q=82",
-    imageAlt: "Film production monitor and cinematic equipment",
+    imageAlt: "LUTphone 完整全库：影视监视器与拍摄器材",
   },
   ...LUT_COLLECTIONS.map((item) => ({
     id: item.id,
@@ -529,7 +529,7 @@ export const DOWNLOAD_PACKAGES: DownloadPackage[] = [
     swatch: "var(--signature-cream)",
     imageUrl:
       "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&h=1200&crop=entropy&q=82",
-    imageAlt: "Camera gear on a clean desk",
+    imageAlt: "品牌水印素材：桌面上的相机器材",
   },
 ];
 

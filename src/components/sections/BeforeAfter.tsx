@@ -11,7 +11,7 @@ const COMPARISONS = [
     desc: "先建立准确的 Rec.709 或自然基准，让后续风格化更稳定。",
     imageUrl:
       "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=900&q=82",
-    imageAlt: "Color grading interface on a video editing screen",
+    imageAlt: "剪辑软件中的 Apple Log 调色界面",
   },
   {
     name: "Film Stocks",
@@ -19,7 +19,7 @@ const COMPARISONS = [
     desc: "Kodak、Fuji、Agfa、Polaroid 覆盖人像、街头与复古影像。",
     imageUrl:
       "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=900&q=82",
-    imageAlt: "Vintage instant camera on a colorful background",
+    imageAlt: "彩色背景前的复古拍立得相机，胶片 LUT 风格示意",
   },
   {
     name: "Iwai Cinema",
@@ -27,7 +27,7 @@ const COMPARISONS = [
     desc: "柔光、低对比和清冷肤色，让生活片段更有叙事感。",
     imageUrl:
       "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=82",
-    imageAlt: "Warm cinematic outdoor lifestyle scene",
+    imageAlt: "温暖的户外电影感生活场景，日系电影色 LUT 示意",
   },
 ];
 

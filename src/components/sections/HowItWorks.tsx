@@ -88,19 +88,19 @@ export function HowItWorks({ onBuy }: { onBuy: () => void }) {
         {/* 剪辑软件导入指引 (小字补充) */}
         <div className="mt-12 grid gap-6 md:grid-cols-3">
           <div className="border-hairline rounded-md border p-6">
-            <h4 className="text-label-md text-ink">LumaFusion (iPhone)</h4>
+            <h3 className="text-label-md text-ink">LumaFusion (iPhone)</h3>
             <p className="text-body-md text-muted mt-2 leading-relaxed">
               导入 .cube 到特效 → 颜色 → LUT，拖到 Apple Log 片段即可。
             </p>
           </div>
           <div className="border-hairline rounded-md border p-6">
-            <h4 className="text-label-md text-ink">DaVinci Resolve</h4>
+            <h3 className="text-label-md text-ink">DaVinci Resolve</h3>
             <p className="text-body-md text-muted mt-2 leading-relaxed">
               调色页面右键节点 → LUT → 浏览，选择对应 .cube 文件应用。
             </p>
           </div>
           <div className="border-hairline rounded-md border p-6">
-            <h4 className="text-label-md text-ink">ProRAW 后期</h4>
+            <h3 className="text-label-md text-ink">ProRAW 后期</h3>
             <p className="text-body-md text-muted mt-2 leading-relaxed">
               在 Lightroom / 捕光 中将 LUT 作为颜色配置文件套用到 ProRAW。
             </p>

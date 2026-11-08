@@ -25,7 +25,7 @@ const BLACKMAGIC_SETTINGS =
 const BLACKMAGIC_CAMERA =
   "https://images.blackmagicdesign.com/images/products/blackmagiccamera/landing/interactive/camera-en.jpg?_v=1771451780";
 
-const STEPS = [
+export const GUIDE_STEPS = [
   {
     title: "下载并解压 LUTphone",
     desc: "购买后在“我的下载”取得 zip，解压后保留 .cube 文件。建议先把要用的 LUT 放进 iCloud Drive 或“文件”App 中容易找到的文件夹。",
@@ -78,7 +78,7 @@ const SOURCES = [
 export default function BlackmagicLutGuidePage() {
   const navigate = useNavigate();
   const redemption = useRedemption(() => {
-    navigate("/download");
+    navigate("/download/");
   });
 
   return (
@@ -115,7 +115,7 @@ export default function BlackmagicLutGuidePage() {
                 </p>
                 <div className="mt-10 flex flex-col gap-4 sm:flex-row">
                   <Link
-                    to="/download"
+                    to="/download/"
                     className="bg-primary text-on-primary inline-flex min-h-12 items-center justify-center rounded-lg px-6 py-3 text-base font-medium shadow-sm transition-all active:scale-[0.98] active:bg-primary-active"
                   >
                     下载 LUTphone
@@ -133,6 +133,9 @@ export default function BlackmagicLutGuidePage() {
                 <img
                   src={BLACKMAGIC_HERO}
                   alt="Blackmagic Camera LUT 列表界面"
+                  width={1200}
+                  height={675}
+                  fetchPriority="high"
                   className="block aspect-[16/9] w-full object-cover"
                 />
               </div>
@@ -153,7 +156,7 @@ export default function BlackmagicLutGuidePage() {
             </div>
 
             <div className="mt-12 grid gap-4 lg:grid-cols-5">
-              {STEPS.map((step, index) => {
+              {GUIDE_STEPS.map((step, index) => {
                 const Icon = step.icon;
                 return (
                   <article

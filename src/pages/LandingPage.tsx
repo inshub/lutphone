@@ -25,12 +25,12 @@ export default function LandingPage() {
 
   // 解锁成功后跳转下载页
   const redemption = useRedemption(() => {
-    navigate("/download");
+    navigate("/download/");
   });
 
   useEffect(() => {
     if (window.location.hash === "#guide-steps") {
-      navigate("/blackmagic-camera-lut-guide#guide-steps", { replace: true });
+      navigate("/blackmagic-camera-lut-guide/#guide-steps", { replace: true });
     }
   }, [navigate]);
 

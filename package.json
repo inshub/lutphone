@@ -7,10 +7,10 @@
   "scripts": {
     "dev": "node scripts/build-static-entitlements.js && vite --host 127.0.0.1 --port 5173",
     "entitlements": "node scripts/build-static-entitlements.js",
-    "build": "node scripts/build-static-entitlements.js && tsc -b && vite build",
+    "build": "node scripts/build-static-entitlements.js && tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.js",
     "preview": "vite preview --host 127.0.0.1 --port 4173",
     "start": "npm run preview",
-    "check": "node --check scripts/build-static-entitlements.js && tsc -b",
+    "check": "node --check scripts/build-static-entitlements.js && node --check scripts/prerender.js && tsc -b",
     "gen:keys": "node scripts/gen-card-keys.js"
   },
   "dependencies": {

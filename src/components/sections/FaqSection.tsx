@@ -10,7 +10,7 @@ import {
  * 浅色 surface-soft 背景, accordion 问答列表。
  * 章节节奏: 价格 -> 白 FAQ (回落)。
  */
-const FAQS = [
+export const FAQS = [
   {
     q: "什么是 LUT？它能做什么？",
     a: "LUT（Look-Up Table，查找表）是一种色彩映射文件，能把画面从一个色彩空间转换到另一个。LUTphone 覆盖 Apple Log 还原、Rec.709 普通素材、富士胶片模拟、经典胶片库存和日系电影色。",
@@ -57,7 +57,7 @@ export function FaqSection() {
             {FAQS.map((faq, idx) => (
               <AccordionItem key={idx} value={`item-${idx}`}>
                 <AccordionTrigger>{faq.q}</AccordionTrigger>
-                <AccordionContent>{faq.a}</AccordionContent>
+                <AccordionContent forceMount>{faq.a}</AccordionContent>
               </AccordionItem>
             ))}
           </Accordion>

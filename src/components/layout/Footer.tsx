@@ -24,10 +24,10 @@ export function Footer({ onBuy }: { onBuy: () => void }) {
 
           {/* 产品 */}
           <div>
-            <h4 className="text-label-md text-ink mb-4">产品</h4>
+            <h2 className="text-label-md text-ink mb-4">产品</h2>
             <ul className="space-y-3">
               <li>
-                <a href="#filters" className="text-body-md text-body hover:text-ink transition-colors">
+                <a href="/#filters" className="text-body-md text-body hover:text-ink transition-colors">
                   滤镜清单
                 </a>
               </li>
@@ -37,7 +37,7 @@ export function Footer({ onBuy }: { onBuy: () => void }) {
                 </a>
               </li>
               <li>
-                <Link to="/blackmagic-camera-lut-guide" className="text-body-md text-body hover:text-ink transition-colors">
+                <Link to="/blackmagic-camera-lut-guide/" className="text-body-md text-body hover:text-ink transition-colors">
                   Blackmagic 教程
                 </Link>
               </li>
@@ -55,7 +55,7 @@ export function Footer({ onBuy }: { onBuy: () => void }) {
 
           {/* 支持 */}
           <div>
-            <h4 className="text-label-md text-ink mb-4">支持</h4>
+            <h2 className="text-label-md text-ink mb-4">支持</h2>
             <ul className="space-y-3">
               <li>
                 <a href="/#faq" className="text-body-md text-body hover:text-ink transition-colors">
@@ -63,7 +63,7 @@ export function Footer({ onBuy }: { onBuy: () => void }) {
                 </a>
               </li>
               <li>
-                <Link to="/download" className="text-body-md text-body hover:text-ink transition-colors">
+                <Link to="/download/" className="text-body-md text-body hover:text-ink transition-colors">
                   我的下载
                 </Link>
               </li>
@@ -80,7 +80,7 @@ export function Footer({ onBuy }: { onBuy: () => void }) {
 
           {/* 法律 */}
           <div>
-            <h4 className="text-label-md text-ink mb-4">条款</h4>
+            <h2 className="text-label-md text-ink mb-4">条款</h2>
             <ul className="space-y-3">
               <li>
                 <span className="text-body-md text-muted">个人使用许可</span>

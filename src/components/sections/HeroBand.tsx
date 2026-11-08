@@ -58,7 +58,11 @@ export function HeroBand({ onBuy }: { onBuy: () => void }) {
           <div className="relative aspect-[16/9] min-h-[320px] bg-surface-dark">
             <img
               src="https://images.blackmagicdesign.com/images/products/blackmagiccamera/techspecs/hero/blackmagiccameraios-xl.jpg"
-              alt="Professional video editing and color grading workspace"
+              alt="iPhone 使用 Blackmagic Camera 拍摄 Apple Log 视频并套用 LUT 监看"
+              width={1600}
+              height={900}
+              fetchPriority="high"
+              decoding="async"
               className="block h-full w-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/20 to-black/45" />

@@ -53,7 +53,11 @@ function AccordionContent({
   return (
     <AccordionPrimitive.Content
       data-slot="accordion-content"
-      className="data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down overflow-hidden text-base"
+      className={cn(
+        "data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down overflow-hidden text-base",
+        // forceMount: 答案常驻 DOM 供爬虫读取, 收起态直接隐藏
+        props.forceMount && "data-[state=closed]:hidden",
+      )}
       {...props}
     >
       <div className={cn("text-body-md text-muted pb-5 pr-8", className)}>

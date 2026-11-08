@@ -12,7 +12,7 @@ type NavLink =
 const NAV_LINKS: NavLink[] = [
   { type: "anchor", href: "/#filters", label: "滤镜" },
   { type: "anchor", href: "/#how", label: "使用方法" },
-  { type: "route", to: "/blackmagic-camera-lut-guide", label: "教程" },
+  { type: "route", to: "/blackmagic-camera-lut-guide/", label: "教程" },
   { type: "anchor", href: "/#pricing", label: "价格" },
   { type: "anchor", href: "/#faq", label: "常见问题" },
 ];
@@ -68,7 +68,7 @@ export function TopNav({ onBuy }: { onBuy: () => void }) {
         {/* 桌面 CTA */}
         <div className="hidden items-center gap-3 md:flex">
           <Link
-            to="/download"
+            to="/download/"
             className="text-ink border-hairline bg-canvas hover:border-ink/30 rounded-lg border px-4 py-2.5 text-sm font-medium transition-colors"
           >
             我的下载
@@ -146,7 +146,7 @@ export function TopNav({ onBuy }: { onBuy: () => void }) {
             )
           ))}
           <Link
-            to="/download"
+            to="/download/"
             onClick={() => setOpen(false)}
             className="text-title-md text-ink border-hairline flex min-h-14 items-center border-b"
           >
