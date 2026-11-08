@@ -13,10 +13,14 @@ export function Footer({ onBuy }: { onBuy: () => void }) {
         <div className="grid gap-10 md:grid-cols-4">
           {/* 品牌 */}
           <div className="md:col-span-1">
-            <div className="text-ink flex items-center gap-2 font-semibold">
+            <Link
+              to="/"
+              aria-label="LUTphone 首页"
+              className="text-ink flex w-fit items-center gap-2 font-semibold transition-opacity hover:opacity-75"
+            >
               <BrandMark />
               LUTphone
-            </div>
+            </Link>
             <p className="text-body-md text-muted mt-4 leading-relaxed">
               为 iPhone 影像创作者准备的 LUT 全库，覆盖 Apple Log 还原、富士色彩、经典胶片库存与日系电影色。
             </p>

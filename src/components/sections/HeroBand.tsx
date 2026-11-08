@@ -26,18 +26,18 @@ const HERO_SCENES: SliderScene[] = [
   {
     id: "iwai",
     label: "岩井俊二日系",
-    beforeLabel: "Rec.709 原片",
-    lutName: "Iwai Shunji 03",
-    synthetic: false,
-    alt: "公路峡谷画面：左侧为 Rec.709 原片，右侧套用岩井俊二日系电影色 LUT",
+    beforeLabel: "Apple Log 原片",
+    lutName: "Rec.709 还原 + Iwai Shunji 02",
+    synthetic: true,
+    alt: "户外手持场记板：左侧为 Apple Log 原片，右侧经 Rec.709 还原后套用岩井俊二日系电影色 LUT",
   },
   {
-    id: "blue-black",
-    label: "Kodak 实验色彩",
-    beforeLabel: "Rec.709 原片",
-    lutName: "Kodak Colorful Blue Black",
-    synthetic: false,
-    alt: "演唱会彩带画面：左侧为 Rec.709 原片，右侧套用 Kodak Colorful Blue Black LUT",
+    id: "kodak-gold",
+    label: "Kodak Gold 200",
+    beforeLabel: "Apple Log 原片",
+    lutName: "Rec.709 还原 + Kodak Gold 200",
+    synthetic: true,
+    alt: "演唱会彩带画面：左侧为 Apple Log 原片，右侧经 Rec.709 还原后套用 Kodak Gold 200 胶片 LUT",
   },
 ];
 

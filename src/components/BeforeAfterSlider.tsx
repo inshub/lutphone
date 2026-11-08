@@ -118,7 +118,15 @@ export function BeforeAfterSlider({
           {scene.beforeLabel}
         </span>
         <span className="pointer-events-none absolute top-3 right-3 rounded-sm bg-white/90 px-2 py-1 text-xs font-medium text-ink">
-          {scene.lutName}
+          {/* 链式 LUT ("A + B") 在小屏只显示最终风格, 避免与左侧角标相撞 */}
+          {scene.lutName.includes(" + ") ? (
+            <>
+              <span className="hidden sm:inline">{scene.lutName.split(" + ")[0]} + </span>
+              {scene.lutName.split(" + ").slice(1).join(" + ")}
+            </>
+          ) : (
+            scene.lutName
+          )}
         </span>
 
         {/* 分割线 + 把手 */}

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 
 import { cn } from "@/lib/utils";
@@ -24,6 +24,17 @@ const NAV_LINKS: NavLink[] = [
  */
 export function TopNav({ onBuy }: { onBuy: () => void }) {
   const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
+
+  // 已在首页时点 Logo: 路由不变不会有反馈, 改为平滑回到顶部
+  const onBrandClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    setOpen(false);
+    if (pathname === "/" && !event.metaKey && !event.ctrlKey && !event.shiftKey) {
+      event.preventDefault();
+      window.history.replaceState(null, "", "/");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
 
   // 菜单打开时锁滚动 + Esc 关闭
   useEffect(() => {
@@ -43,7 +54,12 @@ export function TopNav({ onBuy }: { onBuy: () => void }) {
     <header className="bg-canvas/92 border-hairline sticky top-0 z-40 border-b backdrop-blur-md">
       <nav className="container-edit flex h-16 items-center justify-between">
         {/* wordmark */}
-        <Link to="/" className="text-ink flex items-center gap-2 font-semibold tracking-tight">
+        <Link
+          to="/"
+          onClick={onBrandClick}
+          aria-label="LUTphone 首页"
+          className="text-ink -ml-1.5 flex items-center gap-2 rounded-md px-1.5 py-1 font-semibold tracking-tight transition-opacity hover:opacity-75"
+        >
           <BrandMark />
           <span className="text-title-sm">LUTphone</span>
         </Link>
