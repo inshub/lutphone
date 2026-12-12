@@ -163,6 +163,8 @@
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    /* 触屏: 去掉 iOS 点击灰块, 按压反馈统一由 active: 样式提供 */
+    -webkit-tap-highlight-color: transparent;
   }
 
   body {
@@ -190,8 +192,16 @@
 
   /* 章节垂直节奏: 96px 是 DESIGN 的通用常量 (spacing.section) */
   /* 横向留白统一交给 .container-edit, 避免双重内边距 (移动端曾两侧各缩进 48px) */
+  /* 移动端收紧到 56px: 相邻章节上下叠加后间距仍有 112px, 避免大段空白 */
   .section-pad {
-    @apply py-16 md:py-24;
+    @apply py-14 md:py-24;
+  }
+
+  /* 标题均衡换行: 避免窄屏中文标题末行只剩 1~2 个字 ("工/作流") */
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
   }
 }
 
@@ -301,6 +311,12 @@
   }
   .scrollbar-none::-webkit-scrollbar {
     display: none;
+  }
+
+  /* 横滑条两端渐隐: 提示 "还能往右滑" (配合 -mx-6 px-6 使用, 首项不被遮) */
+  .scroll-fade-x {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 20px, #000 calc(100% - 28px), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 20px, #000 calc(100% - 28px), transparent 100%);
   }
 
   /* 中文小标题: 不做大写与字距拉伸 (仅拉丁文使用 uppercase tracking) */

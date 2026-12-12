@@ -25,6 +25,7 @@ export function FilterGallery({ onBuy }: { onBuy: () => void }) {
   // 系列内 LUT 较多时 (经典胶片 23 款) 默认折叠, 切换系列自动收起
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const PREVIEW_COUNT = 8;
+  const MOBILE_PREVIEW_COUNT = 4;
   const expanded = expandedId === selected.id || selected.items.length <= PREVIEW_COUNT;
   const visibleItems = expanded ? selected.items : selected.items.slice(0, PREVIEW_COUNT);
 
@@ -70,12 +71,16 @@ export function FilterGallery({ onBuy }: { onBuy: () => void }) {
   return (
     <section id="filters" className="section-pad bg-canvas">
       <div className="container-edit">
-        <div className="mx-auto mb-10 max-w-2xl text-center md:mb-14">
+        <div className="mx-auto mb-8 max-w-2xl text-center md:mb-14">
           <p className="eyebrow mb-4">
             {TOTAL_LUT_COUNT} 款 LUT · {LUT_COLLECTIONS.length} 个创作系列
           </p>
-          <h2 className="text-display-md text-ink">不止 Fujifilm，一套完整的手机影像调色库</h2>
-          <p className="text-title-md text-muted mt-4 leading-relaxed">
+          <h2 className="text-display-md text-ink">
+            不止 Fujifilm，
+            <br className="md:hidden" />
+            一套完整的手机影像调色库
+          </h2>
+          <p className="text-title-md text-muted mt-4 leading-relaxed text-pretty">
             按使用场景分组：先校正 Apple Log，再选择富士、Kodak、Agfa、Polaroid 或日系电影风格。
           </p>
         </div>
@@ -86,7 +91,7 @@ export function FilterGallery({ onBuy }: { onBuy: () => void }) {
             ref={tablistRef}
             role="tablist"
             aria-label="LUT 系列"
-            className="scrollbar-none -mx-6 flex snap-x scroll-px-6 gap-2 overflow-x-auto px-6 pb-1 lg:sticky lg:top-24 lg:mx-0 lg:flex-col lg:gap-1 lg:overflow-visible lg:px-0 lg:pb-0"
+            className="scrollbar-none scroll-fade-x -mx-6 flex snap-x scroll-px-6 gap-2 overflow-x-auto px-6 pb-1 lg:[mask-image:none] lg:sticky lg:top-24 lg:mx-0 lg:flex-col lg:gap-1 lg:overflow-visible lg:px-0 lg:pb-0"
           >
             {LUT_COLLECTIONS.map((lut) => {
               const active = lut.id === selected.id;
@@ -105,7 +110,7 @@ export function FilterGallery({ onBuy }: { onBuy: () => void }) {
                   onClick={() => setSelectedId(lut.id)}
                   onKeyDown={onTabKeyDown}
                   className={cn(
-                    "group relative flex shrink-0 snap-start cursor-pointer items-center gap-3 rounded-md border px-3 py-2 text-left transition-colors lg:w-full lg:py-3",
+                    "group relative flex min-h-11 shrink-0 snap-start cursor-pointer items-center gap-3 rounded-md border px-3 py-2 text-left transition-colors lg:w-full lg:py-3",
                     active
                       ? "border-ink bg-ink text-on-dark lg:border-hairline lg:bg-surface-soft lg:text-ink"
                       : "border-hairline text-body hover:border-ink/30 lg:border-transparent lg:hover:border-hairline lg:hover:bg-surface-soft/60",
@@ -174,19 +179,26 @@ export function FilterGallery({ onBuy }: { onBuy: () => void }) {
             <div className="p-5 md:p-8">
               <div className="flex items-start justify-between gap-4">
                 <div className="min-w-0">
-                  <p className="text-caption text-muted uppercase tracking-wider">{selected.nameEn}</p>
+                  <p className="text-caption text-muted uppercase tracking-wider">
+                    {selected.nameEn}
+                    <span className="normal-case sm:hidden"> · {selected.count} 款</span>
+                  </p>
                   <h3 className="text-title-lg text-ink mt-1">{selected.nameZh}</h3>
-                  <p className="text-body-md text-muted mt-1.5 max-w-xl leading-relaxed">{selected.taglineZh}</p>
+                  <p className="text-body-md text-muted mt-1.5 max-w-xl leading-relaxed text-pretty">{selected.taglineZh}</p>
                 </div>
-                <p className="shrink-0 text-right">
+                <p className="hidden shrink-0 text-right sm:block">
                   <span className="text-pricing-section text-ink block tabular-nums">{selected.count}</span>
                   <span className="text-muted text-xs">款 LUT</span>
                 </p>
               </div>
 
               <ul className="mt-6 grid gap-x-8 sm:grid-cols-2">
-                {visibleItems.map((item) => (
-                  <li key={item.id} className="border-hairline border-t py-4">
+                {visibleItems.map((item, idx) => (
+                  <li
+                    key={item.id}
+                    // 手机单列时折叠态只露 4 款, 免得一屏全是列表
+                    className={cn("border-hairline border-t py-4", !expanded && idx >= MOBILE_PREVIEW_COUNT && "max-sm:hidden")}
+                  >
                     <p className="flex items-baseline justify-between gap-3">
                       <span className="text-label-md text-ink">{item.nameZh}</span>
                       <span className="text-muted truncate text-xs">{item.nameEn}</span>
@@ -209,7 +221,7 @@ export function FilterGallery({ onBuy }: { onBuy: () => void }) {
           </div>
         </div>
 
-        <div className="mt-12 text-center md:mt-14">
+        <div className="mt-10 text-center md:mt-14">
           <p className="text-body-md text-muted mb-4">
             全部 {TOTAL_LUT_COUNT} 款 · {LUT_COLLECTIONS.length} 个系列 · 一次解锁永久使用
           </p>

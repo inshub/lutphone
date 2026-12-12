@@ -6,9 +6,9 @@ import { Footer } from "@/components/layout/Footer";
 import { HeroBand } from "@/components/sections/HeroBand";
 import { LogoStrip } from "@/components/sections/LogoStrip";
 import { FilterGallery } from "@/components/sections/FilterGallery";
-import { SignatureDarkCTA } from "@/components/sections/SignatureDarkCTA";
 import { PricingBand } from "@/components/sections/PricingBand";
 import { FaqSection } from "@/components/sections/FaqSection";
+import { PromoVideo } from "@/components/sections/PromoVideo";
 import { RedeemDialog } from "@/components/RedeemDialog";
 import { MobileBuyBar } from "@/components/MobileBuyBar";
 import { useRedemption } from "@/hooks/useRedemption";
@@ -16,9 +16,9 @@ import { useRedemption } from "@/hooks/useRedemption";
 /**
  * 落地页 (/)
  * 章节节奏: 先给证据, 再讲方法, 最后成交
- *   hero(对比滑块) -> 兼容条 -> 系列浏览 -> 深色 "LUT≠滤镜" 卡
- *   -> 价格 -> FAQ(含 App 导入说明) -> footer
- *   原 "使用方法" 区块已移除: 购买流程由兑换弹窗两步引导, App 导入并入 FAQ。
+ *   hero(对比滑块) -> 兼容条 -> 系列浏览
+ *   -> 20 秒宣传片 (结尾落在价格, 顺势进入价格区) -> 价格 -> FAQ(含 App 导入说明) -> footer
+ *   原 "使用方法" 与深色 "LUT≠滤镜" 工作流卡已移除 (宣传片已覆盖该信息): 购买流程由兑换弹窗两步引导, App 导入并入 FAQ。
  */
 export default function LandingPage() {
   const navigate = useNavigate();
@@ -42,7 +42,7 @@ export default function LandingPage() {
         <HeroBand onBuy={redemption.openRedeem} />
         <LogoStrip />
         <FilterGallery onBuy={redemption.openRedeem} />
-        <SignatureDarkCTA />
+        <PromoVideo />
         <PricingBand onBuy={redemption.openRedeem} />
         <FaqSection />
       </main>

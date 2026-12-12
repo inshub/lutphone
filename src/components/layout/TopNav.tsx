@@ -137,7 +137,7 @@ export function TopNav({ onBuy }: { onBuy: () => void }) {
           <span className="text-caption text-muted">菜单</span>
           <button
             type="button"
-            className="text-ink flex size-9 items-center justify-center rounded-lg bg-canvas/70 active:scale-[0.96]"
+            className="text-ink flex size-10 items-center justify-center rounded-lg bg-canvas/70 active:scale-[0.96]"
             onClick={() => setOpen(false)}
             aria-label="关闭菜单"
           >

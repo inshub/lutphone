@@ -47,10 +47,10 @@ const HERO_SCENES: SliderScene[] = [
  */
 export function HeroBand({ onBuy }: { onBuy: () => void }) {
   return (
-    <section className="bg-canvas pt-12 pb-20 md:pt-20 md:pb-24">
+    <section className="bg-canvas pt-10 pb-14 md:pt-20 md:pb-24">
       <div className="container-edit">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-caption text-muted mb-5 uppercase tracking-wider">
+          <p className="text-caption text-muted mb-4 uppercase tracking-wider md:mb-5">
             Apple Log · Rec.709 · Film Stocks
           </p>
 
@@ -60,12 +60,12 @@ export function HeroBand({ onBuy }: { onBuy: () => void }) {
             装进你的 iPhone。
           </h1>
 
-          <p className="text-title-md text-muted mx-auto mt-5 max-w-2xl leading-relaxed">
+          <p className="text-title-md text-muted mx-auto mt-4 max-w-2xl leading-relaxed text-pretty md:mt-5">
             {TOTAL_LUT_COUNT} 款 .cube LUT，覆盖 Apple Log 还原、富士胶片模拟、经典胶片与日系电影色。
             拍完套用，一步出片。
           </p>
 
-          <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
+          <div className="mt-7 flex flex-col items-stretch md:mt-8 justify-center gap-3 sm:flex-row sm:items-center">
             <Button type="button" onClick={onBuy} size="lg">
               ¥{PRICE} 获取全部 {TOTAL_LUT_COUNT} 款
             </Button>
@@ -83,7 +83,7 @@ export function HeroBand({ onBuy }: { onBuy: () => void }) {
           </p>
         </div>
 
-        <BeforeAfterSlider scenes={HERO_SCENES} className="mt-12 md:mt-14" />
+        <BeforeAfterSlider scenes={HERO_SCENES} className="mt-10 md:mt-14" />
       </div>
     </section>
   );

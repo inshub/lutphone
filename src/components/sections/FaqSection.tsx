@@ -59,7 +59,7 @@ export function FaqSection() {
   return (
     <section id="faq" className="section-pad bg-canvas">
       <div className="container-edit">
-        <div className="mx-auto mb-12 max-w-2xl text-center">
+        <div className="mx-auto mb-8 max-w-2xl text-center md:mb-12">
           <p className="eyebrow mb-4">常见问题</p>
           <h2 className="text-display-md text-ink">你可能想知道的</h2>
         </div>

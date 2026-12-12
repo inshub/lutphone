@@ -154,8 +154,13 @@ export function BeforeAfterSlider({
       </div>
 
       {/* 场景切换 + 说明 */}
-      <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-wrap gap-2" role="group" aria-label="切换对比场景">
+      <div className="mt-4 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+        {/* 移动端单行横滑, 不再折成两行挤占首屏 */}
+        <div
+          className="scrollbar-none scroll-fade-x -mx-6 flex snap-x scroll-px-6 gap-2 overflow-x-auto px-6 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:[mask-image:none]"
+          role="group"
+          aria-label="切换对比场景"
+        >
           {scenes.map((s) => (
             <button
               key={s.id}
@@ -163,7 +168,7 @@ export function BeforeAfterSlider({
               onClick={() => setSceneId(s.id)}
               aria-pressed={s.id === scene.id}
               className={cn(
-                "min-h-9 rounded-full border px-3.5 text-sm transition-colors",
+                "min-h-10 shrink-0 snap-start cursor-pointer rounded-full border px-4 text-sm whitespace-nowrap transition-colors active:scale-[0.97] sm:min-h-9 sm:px-3.5",
                 s.id === scene.id
                   ? "border-ink bg-ink text-on-dark"
                   : "border-hairline text-body hover:border-ink/30",
@@ -173,7 +178,7 @@ export function BeforeAfterSlider({
             </button>
           ))}
         </div>
-        <p className="text-xs text-muted">
+        <p className="text-xs leading-relaxed text-muted">
           {scene.synthetic
             ? "成片为 LUT 实际输出 · Log 原片由普通照片按 Apple Log 曲线换算"
             : "成片为 LUT 实际输出 · 左右拖动查看差异"}

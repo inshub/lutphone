@@ -150,7 +150,7 @@ export function RedeemDialog({
                   aria-invalid={Boolean(error)}
                   aria-describedby={error ? "cardKey-error" : undefined}
                   className={cn(
-                    "placeholder:text-muted/70 text-ink h-12 w-full rounded-sm border bg-canvas py-3 pr-20 pl-9 font-mono text-[15px] tracking-wide shadow-xs outline-none transition-[color,box-shadow] focus:ring-[3px]",
+                    "placeholder:text-muted/70 text-ink h-12 w-full rounded-sm border bg-canvas py-3 pr-20 pl-9 font-mono text-base tracking-wide shadow-xs outline-none transition-[color,box-shadow] focus:ring-[3px]",
                     error
                       ? "border-destructive focus:ring-destructive/20"
                       : "border-hairline focus:border-info-border focus:ring-info-border/50",

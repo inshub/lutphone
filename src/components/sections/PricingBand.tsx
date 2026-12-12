@@ -25,10 +25,10 @@ export function PricingBand({ onBuy }: { onBuy: () => void }) {
   return (
     <section id="pricing" className="section-pad bg-canvas">
       <div className="container-edit">
-        <div className="mx-auto mb-10 max-w-2xl text-center md:mb-14">
+        <div className="mx-auto mb-8 max-w-2xl text-center md:mb-14">
           <p className="eyebrow mb-4">简单定价</p>
           <h2 className="text-display-md text-ink">一次购买，永久拥有</h2>
-          <p className="text-title-md text-muted mt-4 leading-relaxed">
+          <p className="text-title-md text-muted mt-4 leading-relaxed text-pretty">
             只有一个套餐，{LUT_COLLECTIONS.length} 个系列全部包含，不用纠结选哪个。
           </p>
         </div>

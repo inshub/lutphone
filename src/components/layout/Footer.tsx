@@ -9,10 +9,11 @@ import { BrandMark } from "@/components/layout/BrandMark";
 export function Footer({ onBuy }: { onBuy: () => void }) {
   return (
     <footer id="site-footer" className="bg-canvas border-hairline border-t">
-      <div className="container-edit py-16">
-        <div className="grid gap-10 md:grid-cols-4">
+      <div className="container-edit py-12 md:py-16">
+        {/* 移动端: 品牌整行, 三组链接并排 3 列 (原先 4 组纵向堆叠过长) */}
+        <div className="grid grid-cols-[1.25fr_1fr_1fr] gap-x-4 gap-y-8 md:grid-cols-4 md:gap-10">
           {/* 品牌 */}
-          <div className="md:col-span-1">
+          <div className="col-span-3 md:col-span-1">
             <Link
               to="/"
               aria-label="LUTphone 首页"
@@ -21,22 +22,22 @@ export function Footer({ onBuy }: { onBuy: () => void }) {
               <BrandMark />
               LUTphone
             </Link>
-            <p className="text-body-md text-muted mt-4 leading-relaxed">
+            <p className="text-body-md text-muted mt-3 max-w-sm leading-relaxed md:mt-4">
               为 iPhone 影像创作者准备的 LUT 全库，覆盖 Apple Log 还原、富士色彩、经典胶片库存与日系电影色。
             </p>
           </div>
 
           {/* 产品 */}
           <div>
-            <h2 className="text-label-md text-ink mb-4">产品</h2>
-            <ul className="space-y-3">
+            <h2 className="text-label-md text-ink mb-2 md:mb-3">产品</h2>
+            <ul className="space-y-0.5">
               <li>
-                <a href="/#filters" className="text-body-md text-body hover:text-ink transition-colors">
+                <a href="/#filters" className="text-body-md text-body hover:text-ink inline-flex min-h-9 items-center transition-colors">
                   滤镜清单
                 </a>
               </li>
               <li>
-                <Link to="/blackmagic-camera-lut-guide/" className="text-body-md text-body hover:text-ink transition-colors">
+                <Link to="/blackmagic-camera-lut-guide/" className="text-body-md text-body hover:text-ink inline-flex min-h-9 items-center transition-colors">
                   Blackmagic 教程
                 </Link>
               </li>
@@ -44,7 +45,7 @@ export function Footer({ onBuy }: { onBuy: () => void }) {
                 <button
                   type="button"
                   onClick={onBuy}
-                  className="text-body-md text-body hover:text-ink cursor-pointer transition-colors"
+                  className="text-body-md text-body hover:text-ink inline-flex min-h-9 cursor-pointer items-center transition-colors"
                 >
                   购买全库
                 </button>
@@ -54,22 +55,22 @@ export function Footer({ onBuy }: { onBuy: () => void }) {
 
           {/* 支持 */}
           <div>
-            <h2 className="text-label-md text-ink mb-4">支持</h2>
-            <ul className="space-y-3">
+            <h2 className="text-label-md text-ink mb-2 md:mb-3">支持</h2>
+            <ul className="space-y-0.5">
               <li>
-                <a href="/#faq" className="text-body-md text-body hover:text-ink transition-colors">
+                <a href="/#faq" className="text-body-md text-body hover:text-ink inline-flex min-h-9 items-center transition-colors">
                   常见问题
                 </a>
               </li>
               <li>
-                <Link to="/download/" className="text-body-md text-body hover:text-ink transition-colors">
+                <Link to="/download/" className="text-body-md text-body hover:text-ink inline-flex min-h-9 items-center transition-colors">
                   我的下载
                 </Link>
               </li>
               <li>
                 <a
                   href="mailto:85727637@qq.com"
-                  className="text-body-md text-body hover:text-ink transition-colors"
+                  className="text-body-md text-body hover:text-ink inline-flex min-h-9 items-center transition-colors"
                 >
                   联系客服
                 </a>
@@ -79,15 +80,15 @@ export function Footer({ onBuy }: { onBuy: () => void }) {
 
           {/* 法律 */}
           <div>
-            <h2 className="text-label-md text-ink mb-4">条款</h2>
-            <ul className="space-y-3">
+            <h2 className="text-label-md text-ink mb-2 md:mb-3">条款</h2>
+            <ul className="space-y-0.5">
               <li>
-                <a href="/#faq" className="text-body-md text-body hover:text-ink transition-colors">
+                <a href="/#faq" className="text-body-md text-body hover:text-ink inline-flex min-h-9 items-center transition-colors">
                   个人使用许可
                 </a>
               </li>
               <li>
-                <a href="/#faq" className="text-body-md text-body hover:text-ink transition-colors">
+                <a href="/#faq" className="text-body-md text-body hover:text-ink inline-flex min-h-9 items-center transition-colors">
                   退款说明
                 </a>
               </li>
@@ -95,7 +96,7 @@ export function Footer({ onBuy }: { onBuy: () => void }) {
           </div>
         </div>
 
-        <div className="border-hairline text-muted mt-12 flex flex-col gap-2 border-t pt-6 text-xs md:flex-row md:items-center md:justify-between">
+        <div className="border-hairline text-muted mt-10 flex flex-col gap-2 border-t pt-6 leading-relaxed md:mt-12 text-xs md:flex-row md:items-center md:justify-between">
           <p>
             © 2026
             {" "}

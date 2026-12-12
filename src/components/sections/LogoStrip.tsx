@@ -21,20 +21,21 @@ const GROUPS = [
 export function LogoStrip() {
   return (
     <section className="border-hairline bg-canvas border-y" aria-label="兼容设备与软件">
-      <div className="container-edit grid gap-6 py-8 md:grid-cols-2 md:gap-10">
+      <div className="container-edit grid gap-5 py-6 md:grid-cols-2 md:gap-10 md:py-8">
         {GROUPS.map((group) => {
           const Icon = group.icon;
           return (
-            <div key={group.label} className="flex flex-col gap-3 md:flex-row md:items-center md:gap-5">
+            <div key={group.label} className="flex min-w-0 flex-col gap-2.5 md:flex-row md:items-center md:gap-5">
               <p className="eyebrow flex shrink-0 items-center gap-2">
                 <Icon className="size-4" aria-hidden />
                 {group.label}
               </p>
-              <ul className="flex flex-wrap gap-2">
+              {/* 移动端单行横滑 (原先折成 3~4 行, 高度过大) */}
+              <ul className="scrollbar-none scroll-fade-x -mx-6 flex gap-2 overflow-x-auto px-6 md:mx-0 md:flex-wrap md:overflow-visible md:px-0 md:[mask-image:none]">
                 {group.items.map((item) => (
                   <li
                     key={item}
-                    className="border-hairline text-body rounded-sm border px-2.5 py-1 text-sm"
+                    className="border-hairline text-body shrink-0 rounded-sm border px-2.5 py-1 text-sm whitespace-nowrap"
                   >
                     {item}
                   </li>
