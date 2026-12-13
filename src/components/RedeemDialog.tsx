@@ -85,19 +85,19 @@ export function RedeemDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent>
+      <DialogContent className="max-h-[90svh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle>解锁 LUTphone 完整全库</DialogTitle>
+          <DialogTitle>解锁全库</DialogTitle>
           <DialogDescription>
-            两步完成：购买卡密，回到这里粘贴解锁。
+            付款后回到此页，粘贴卡密即可下载。
           </DialogDescription>
         </DialogHeader>
 
         {/* 商品信息 */}
         <div className="bg-surface-soft border-hairline flex items-center gap-4 rounded-md border p-4">
-          <BrandMark className="size-14 shrink-0" />
+          <BrandMark className="hidden size-14 shrink-0 sm:block" />
           <div className="min-w-0 flex-1">
-            <strong className="text-label-md text-ink block">LUTphone 完整全库</strong>
+            <strong className="text-label-md text-ink block">LUTphone 全库</strong>
             <p className="text-muted mt-0.5 text-sm">
               {TOTAL_LUT_COUNT} 款 LUT · {LUT_COLLECTIONS.length} 个系列 · 永久使用
             </p>
@@ -113,7 +113,7 @@ export function RedeemDialog({
           <li className="flex gap-3">
             <StepDot n={1} done={wentToBuy} />
             <div className="min-w-0 flex-1">
-              <p className="text-label-md text-ink">还没有卡密？先去购买</p>
+              <p className="text-label-md text-ink">购买卡密</p>
               <a
                 href={productUrl}
                 onClick={() => {
@@ -122,9 +122,9 @@ export function RedeemDialog({
                 }}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-ink border-hairline bg-canvas hover:border-ink/30 hover:bg-surface-soft mt-2 flex min-h-12 items-center justify-center gap-2 rounded-lg border px-6 text-base font-medium transition-colors"
+                className="text-[#171610] bg-[#ffdb85] hover:bg-[#ffe6ab] border-transparent mt-2 flex min-h-12 items-center justify-center gap-2 rounded-full border px-2 text-base font-medium transition-colors"
               >
-                前往购买 · 微信 / 支付宝
+                微信支付 · ¥{PRICE}
                 <ExternalLink className="size-4" />
               </a>
               {wentToBuy && (
@@ -180,7 +180,7 @@ export function RedeemDialog({
               <button
                 type="submit"
                 disabled={redeeming || !cardKey.trim()}
-                className="bg-primary text-on-primary hover:bg-primary/88 mt-3 flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-lg px-6 text-base font-medium shadow-sm transition-all enabled:active:scale-[0.98] enabled:active:bg-primary-active disabled:cursor-not-allowed disabled:opacity-40"
+                className="bg-primary text-on-primary hover:bg-primary/88 mt-3 flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full px-6 text-base font-medium shadow-sm transition-all enabled:active:scale-[0.98] enabled:active:bg-primary-active disabled:cursor-not-allowed disabled:opacity-40"
               >
                 {redeeming ? (
                   <>
@@ -213,7 +213,7 @@ function StepDot({ n, done, active }: { n: number; done?: boolean; active?: bool
     <span
       className={cn(
         "mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full text-xs font-medium tabular-nums",
-        done || active ? "bg-ink text-on-dark" : "bg-surface-soft text-muted border-hairline border",
+        done || active ? "bg-primary text-on-primary" : "bg-surface-soft text-muted border-hairline border",
       )}
       aria-hidden
     >

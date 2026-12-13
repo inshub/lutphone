@@ -112,8 +112,8 @@ export default function BlackmagicLutGuidePage() {
 
             <div className="mt-10 grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
               <div>
-                <p className="text-caption text-muted mb-6 uppercase tracking-wider">
-                  Blackmagic Camera · LUTphone Guide
+                <p className="film-label">
+                  LUTphone Guide
                 </p>
                 <h1 className="text-display-lg text-ink">
                   Blackmagic Camera
@@ -172,7 +172,7 @@ export default function BlackmagicLutGuidePage() {
                   <li key={step.title} className="relative flex gap-4 md:gap-6">
                     {/* 时间线: 序号 + 竖线 */}
                     <div className="flex flex-col items-center">
-                      <span className="bg-ink text-on-dark flex size-10 shrink-0 items-center justify-center rounded-full text-sm font-medium tabular-nums">
+                      <span className="bg-primary text-on-primary flex size-10 shrink-0 items-center justify-center rounded-full text-sm font-medium tabular-nums">
                         {index + 1}
                       </span>
                       {!last && <span className="bg-hairline my-2 w-px flex-1" aria-hidden />}
@@ -211,7 +211,7 @@ export default function BlackmagicLutGuidePage() {
         <section className="section-pad bg-canvas">
           <div className="container-edit">
             <div className="bg-surface-dark text-on-dark overflow-hidden rounded-lg p-8 md:p-12">
-              <p className="text-caption mb-4 uppercase tracking-wider text-white/70">Monitor or Bake</p>
+              <p className="film-label">Monitor or Bake</p>
               <h2 className="text-display-md font-normal">只监看，还是录进视频？</h2>
               <div className="mt-8 grid gap-4 md:grid-cols-2">
                 <div className="rounded-md border border-white/12 bg-white/5 p-6">
@@ -236,7 +236,7 @@ export default function BlackmagicLutGuidePage() {
         <section className="section-pad bg-canvas pt-0">
           <div className="container-edit">
             <div className="grid gap-6 lg:grid-cols-2">
-              <article className="bg-signature-cream text-ink self-start rounded-md p-6 md:p-8">
+              <article className="bg-surface-soft text-ink self-start rounded-md p-6 md:p-8">
                 <h2 className="text-title-lg">找不到 LUT 入口？</h2>
                 <p className="text-body-md text-body mt-3 leading-relaxed">
                   Blackmagic Camera 的 Settings 集中管理 Record、Camera、Audio 和 Monitor。

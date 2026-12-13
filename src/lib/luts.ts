@@ -46,9 +46,8 @@ export const LUT_COLLECTIONS: LutCollection[] = [
     taglineZh: "先把 Log 画面拉回正确基准，再进入风格化调色。",
     taglineEn: "A clean technical base before creative grading.",
     swatch: "var(--surface-strong)",
-    imageUrl:
-      "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=900&h=1200&crop=entropy&q=82",
-    imageAlt: "Apple Log 还原 LUT：剪辑时间线与调色工作台",
+    imageUrl: "/stills/forest.webp",
+    imageAlt: "晨雾中的林间公路（风格示意）",
     highlights: ["Rec.709", "Nature", "Fuji 3513", "Kodak 2383 D60", "WDR"],
     items: [
       {
@@ -92,9 +91,8 @@ export const LUT_COLLECTIONS: LutCollection[] = [
     taglineZh: "为 iPhone Apple Log 准备的富士经典色彩，保留肤色、层次和胶片感。",
     taglineEn: "Classic Fujifilm color tuned for iPhone Apple Log.",
     swatch: "var(--signature-coral)",
-    imageUrl:
-      "https://images.unsplash.com/photo-1493804714600-6edb1cd93080?auto=format&fit=crop&w=900&h=1200&crop=entropy&q=82",
-    imageAlt: "富士胶片模拟 LUT：蓝天下手持复古胶片相机",
+    imageUrl: "/stills/summer.webp",
+    imageAlt: "夏日海边的电车（风格示意）",
     highlights: ["Provia", "Velvia", "Astia", "Classic Chrome", "Reala ACE"],
     items: [
       {
@@ -168,9 +166,8 @@ export const LUT_COLLECTIONS: LutCollection[] = [
     taglineZh: "不拍 Log 也能使用的富士色彩版本，适合日常视频和普通素材。",
     taglineEn: "Fujifilm-inspired looks for standard Rec.709 footage.",
     swatch: "var(--signature-mint)",
-    imageUrl:
-      "https://images.unsplash.com/photo-1516961642265-531546e84af2?auto=format&fit=crop&w=900&h=1200&crop=entropy&q=82",
-    imageAlt: "富士 Rec.709 LUT：桌面上的黑灰色相机",
+    imageUrl: "/stills/coast.webp",
+    imageAlt: "夕阳下的海岸公路（风格示意）",
     highlights: ["Eterna", "Acros", "Classic Neg.", "PRO Neg.Std", "Eterna BB"],
     items: [
       {
@@ -244,9 +241,8 @@ export const LUT_COLLECTIONS: LutCollection[] = [
     taglineZh: "从 Kodak 人像负片到 Polaroid 即时成像，覆盖更宽的胶片审美。",
     taglineEn: "Kodak, Fuji, Agfa, Polaroid and other film-stock inspired looks.",
     swatch: "var(--signature-yellow)",
-    imageUrl:
-      "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=900&h=1200&crop=entropy&q=82",
-    imageAlt: "经典胶片 LUT：黄色背景前的拍立得相机",
+    imageUrl: "/stills/diner.webp",
+    imageAlt: "复古汽车与街边餐厅（风格示意）",
     highlights: ["Kodak Portra", "Kodak Gold", "Fuji Pro400H", "Agfa", "Polaroid"],
     items: [
       {
@@ -398,9 +394,8 @@ export const LUT_COLLECTIONS: LutCollection[] = [
     taglineZh: "低对比、柔光、清冷与青春感，适合日系叙事和生活片段。",
     taglineEn: "Soft, low-contrast Japanese cinema tones for narrative scenes.",
     swatch: "var(--signature-peach)",
-    imageUrl:
-      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&h=1200&crop=entropy&q=82",
-    imageAlt: "日系电影色 LUT：水边树下的温暖电影感画面",
+    imageUrl: "/stills/meadow.webp",
+    imageAlt: "春日草地上的白裙背影（风格示意）",
     highlights: ["柔光", "低饱和", "清冷肤色", "生活片段", "青春叙事"],
     items: [
       {
@@ -450,9 +445,8 @@ export const LUT_COLLECTIONS: LutCollection[] = [
     taglineZh: "用彩色黑位制造强烈情绪，适合 MV、海报视频和实验短片。",
     taglineEn: "Colorful black-point treatments for punchy stylized footage.",
     swatch: "var(--surface-dark)",
-    imageUrl:
-      "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&h=1200&crop=entropy&q=82",
-    imageAlt: "Kodak 实验色彩 LUT：演唱会彩色灯光与人群",
+    imageUrl: "/stills/night.webp",
+    imageAlt: "霓虹灯下的雨夜街头（风格示意）",
     highlights: ["Red Black", "Blue Black", "Yellow Black", "Gray Black"],
     items: [
       {

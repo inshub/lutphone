@@ -135,12 +135,12 @@ export default function DownloadPage() {
                 <KeyRound className="text-primary size-10" />
               </div>
               <h1 className="text-display-md text-ink mt-6">
-                {lockReason === "expired" ? "解锁状态已失效" : "这台设备还没有解锁"}
+                {lockReason === "expired" ? "解锁状态已失效" : "解锁我的下载"}
               </h1>
               <p className="text-title-md text-muted mt-4 leading-relaxed">
                 {lockReason === "expired"
                   ? "可能是浏览器数据被清理，或下载清单已更新。重新输入原来的卡密即可恢复，不会重复扣费。"
-                  : "已经购买过？输入卡密即可在本机解锁全部下载。换设备或换浏览器时也需要重新输入一次。"}
+                  : "输入购买时收到的卡密。更换设备或浏览器后，可用原卡密再次解锁。"}
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
                 <Button type="button" onClick={redemption.openRedeem} size="lg">
@@ -157,7 +157,7 @@ export default function DownloadPage() {
             /* 已解锁态: 资产清单 */
             <div className="mt-8">
               {/* 成功头 */}
-              <div className="bg-surface-dark text-on-dark overflow-hidden rounded-lg p-8 md:p-12">
+              <div className="film-offer text-on-dark overflow-hidden rounded-lg p-8 md:p-12">
                 <div className="flex items-start gap-4">
                   <div className="bg-canvas text-ink flex size-14 shrink-0 items-center justify-center rounded-full">
                     <Package className="size-7" />
@@ -178,7 +178,7 @@ export default function DownloadPage() {
 
               {/* App 内置浏览器提示 */}
               {inApp && (
-                <div className="bg-signature-cream text-ink mt-6 flex items-start gap-3 rounded-md p-4" role="note">
+                <div className="bg-surface-soft text-ink mt-6 flex items-start gap-3 rounded-md p-4" role="note">
                   <ExternalLink className="mt-0.5 size-5 shrink-0" />
                   <div className="text-body-md leading-relaxed">
                     <strong className="font-medium">当前在 App 内置浏览器中，zip 可能无法下载。</strong>
@@ -199,7 +199,7 @@ export default function DownloadPage() {
                       <img
                         src={packageMetaOf(asset.id)?.imageUrl}
                         alt={packageMetaOf(asset.id)?.imageAlt || asset.nameZh}
-                        className="block h-full w-full object-cover"
+                        className="block h-full w-full object-cover object-[70%_center]"
                         loading="lazy"
                       />
                       <div

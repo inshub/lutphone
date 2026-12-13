@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 
 import { TopNav } from "@/components/layout/TopNav";
@@ -16,12 +16,13 @@ import { useRedemption } from "@/hooks/useRedemption";
 /**
  * 落地页 (/)
  * 章节节奏: 先给证据, 再讲方法, 最后成交
- *   hero(对比滑块) -> 兼容条 -> 系列浏览
+ *   hero + 对比滑块 -> 兼容条 -> 系列浏览
  *   -> 20 秒宣传片 (结尾落在价格, 顺势进入价格区) -> 价格 -> FAQ(含 App 导入说明) -> footer
  *   原 "使用方法" 与深色 "LUT≠滤镜" 工作流卡已移除 (宣传片已覆盖该信息): 购买流程由兑换弹窗两步引导, App 导入并入 FAQ。
  */
 export default function LandingPage() {
   const navigate = useNavigate();
+  const showreel = useRef<{ play: (start?: number) => void }>(null);
 
   // 解锁成功后跳转下载页
   const redemption = useRedemption(() => {
@@ -35,14 +36,14 @@ export default function LandingPage() {
   }, [navigate]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-canvas">
+    <div className="landing flex min-h-screen flex-col bg-canvas text-body">
       <TopNav onBuy={redemption.openRedeem} />
 
       <main className="flex-1">
-        <HeroBand onBuy={redemption.openRedeem} />
+        <HeroBand onBuy={redemption.openRedeem} onWatch={() => showreel.current?.play()} />
         <LogoStrip />
         <FilterGallery onBuy={redemption.openRedeem} />
-        <PromoVideo />
+        <PromoVideo ref={showreel} />
         <PricingBand onBuy={redemption.openRedeem} />
         <FaqSection />
       </main>

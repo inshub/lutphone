@@ -58,7 +58,7 @@ export function MobileBuyBar({ onBuy }: { onBuy: () => void }) {
           type="button"
           onClick={onBuy}
           tabIndex={show ? 0 : -1}
-          className="bg-primary text-on-primary min-h-11 shrink-0 rounded-lg px-6 text-sm font-medium active:scale-[0.98] active:bg-primary-active"
+          className="bg-primary text-on-primary min-h-11 shrink-0 rounded-full px-6 text-sm font-medium active:scale-[0.98] active:bg-primary-active"
         >
           获取全库
         </button>

@@ -3,18 +3,8 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/*
- * 设计系统 · Airtable 编辑风 (Editorial Ink)
- * 详见 DESIGN.md。核心特征:
- *   - 白色画布 (canvas #fff) + 墨黑字 (ink #181d26) 为底色
- *   - 主 CTA = 近黑实心 (primary #181d26), 次要 = 白描边
- *   - 品牌张力来自全幅签名色卡 (coral / forest / dark / cream)
- *   - 字体走 Inter (Haas Grotesk 的最佳开源替代), 展示字重不超过 500
- *   - 章节统一 96px 垂直节奏, 卡片内边距按层级 16/24/32/48
- *   - 圆角分层: lg(12) 主按钮与大签名卡, md(10) 内容卡, sm(6) 输入框
- *   - 价格区独立子系统: Inter Display + pill 药丸按钮
- */
 :root {
+  color-scheme: dark;
   /* === 圆角分层 (DESIGN rounded) === */
   --radius-xs: 2px; /* cookie / legal CTA */
   --radius-sm: 6px; /* text input */
@@ -24,22 +14,23 @@
   --radius: var(--radius-lg);
 
   /* === 品牌 & 表面 (DESIGN colors) === */
-  --canvas: #ffffff; /* 默认页面底色 */
-  --surface-soft: #f8fafc; /* 浅色特性卡 / 价格 featured */
+  --canvas: #0c1111;
+  --surface-soft: #182020;
   --surface-strong: #e0e2e6; /* 浅灰 CTA banner */
-  --surface-dark: #181d26; /* 深色签名卡 */
+  --surface-dark: #070a0a;
+  --reel: #070a0a;
   --surface-dark-elevated: #1d1f25; /* 深色提升表面 */
 
-  --primary: #181d26; /* 近黑: 主 CTA 底色 + 展示标题色 */
-  --primary-active: #0d1218; /* 主按钮按下态 */
-  --on-primary: #ffffff; /* 主按钮 / 深色卡上的文字 */
+  --primary: #ffdb85;
+  --primary-active: #efc166;
+  --on-primary: #171610;
   --on-dark: #ffffff;
 
   /* === 文字 (DESIGN colors) === */
-  --ink: #181d26; /* 最强文字: h1/h2 + 主按钮文字 */
-  --body: #333840; /* 默认正文 */
-  --muted: #41454d; /* 页脚链接 / 面包屑 / caption */
-  --hairline: #dddddd; /* 1px 边框: 输入框 / 表格分隔 / 次按钮描边 */
+  --ink: #faf9f5;
+  --body: #e3e5df;
+  --muted: #afb8b5;
+  --hairline: #ffffff26;
   --border-strong: #9297a0; /* disabled 次按钮描边 */
 
   /* === 签名卡表面 (DESIGN signature card surfaces) === */
@@ -52,11 +43,11 @@
   --signature-mustard: #d9a441; /* demo 卡芥末 */
 
   /* === 语义色 (DESIGN semantic) === */
-  --link: #1b61c9; /* 行内链接 / 锚文字 (非主按钮色!) */
+  --link: #ffdb85;
   --link-active: #1a3866;
   --info: #254fad;
-  --info-border: #458fff; /* 聚焦输入框描边 */
-  --success: #006400;
+  --info-border: #ffdb85;
+  --success: #89dbaf;
   --success-border: #39bf45;
 
   /* === 价格子系统 (DESIGN pricing) === */
@@ -75,14 +66,34 @@
   --muted-foreground: var(--muted);
   --accent: var(--signature-coral);
   --accent-foreground: var(--on-primary);
-  --destructive: #c03000;
+  --destructive: #ff9885;
   --destructive-foreground: #ffffff;
   --border: var(--hairline);
   --input: var(--hairline);
   --ring: var(--info-border);
 }
 
+  /* 浅色下保留暗色摄影画幅，正文使用暖白纸色。 */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --canvas: #faf9f5;
+  --reel: #f0eee7;
+  --surface-soft: #eeede7;
+  --ink: #141c1b;
+  --body: #2a3532;
+  --muted: #59635e;
+  --hairline: #14201c26;
+  --primary: #805212;
+  --primary-active: #5a390b;
+  --on-primary: #fff;
+  --link: #805212;
+  --info-border: #805212;
+  --success: #216639;
+  --destructive: #a62913;
+}
+
 @theme inline {
+  --color-reel: var(--reel);
   /* 圆角桥接 */
   --radius-xs: var(--radius-xs);
   --radius-sm: var(--radius-sm);
@@ -171,7 +182,6 @@
     @apply bg-canvas text-body;
     font-family: var(--font-sans);
     font-feature-settings: "rlig" 1, "calt" 1;
-    /* DESIGN: hero 故意留白, 无渐变无 mesh. body 不加装饰背景 */
   }
 
   /* 键盘焦点: 全站统一可见焦点环 (鼠标点击不显示) */
@@ -186,8 +196,8 @@
   }
 
   ::selection {
-    background-color: var(--signature-cream);
-    color: var(--ink);
+    background-color: var(--primary);
+    color: var(--on-primary);
   }
 
   /* 章节垂直节奏: 96px 是 DESIGN 的通用常量 (spacing.section) */
@@ -368,3 +378,134 @@
     animation: accordion-up 0.2s ease-out;
   }
 }
+
+/* 首页导航叠在剧照上，滚动后恢复深色底 */
+.film-nav nav a { color: white; }
+.film-nav nav a:hover { color: #ffdb85; }
+.film-nav nav button:not(.theme-toggle) { background: white; color: #161713; }
+.film-nav nav .theme-toggle, .film-nav nav button[aria-expanded] { background: transparent; border: none; color: white; }
+.cinema {
+  margin-top: -4rem;
+  min-height: clamp(620px, 81svh, 920px);
+  position: relative;
+  display: flex;
+  isolation: isolate;
+  background: #11211f;
+  color: white;
+}
+.cinema > img, .cinema::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 66% 35%;
+  transition: opacity .55s ease;
+}
+.cinema::after {
+  content: "";
+  background: linear-gradient(180deg, #050a0b85, transparent 20%, transparent 65%, #040808a8),
+              linear-gradient(90deg, #051012a6, transparent 66%);
+}
+.cinema h1 {
+  font-size: clamp(56px, 5.75vw, 96px);
+  font-weight: 650;
+  letter-spacing: -.04em;
+  line-height: 1.14;
+  margin: 24px 0;
+}
+.buy-film, .film-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 999px;
+  transition: background-color .2s, transform .2s;
+}
+.buy-film {
+  gap: 20px;
+  padding: 0 28px;
+  min-height: 56px;
+  background: #ffdb85;
+  color: #171610;
+  font-weight: 600;
+}
+.buy-film:hover { background: #ffe6ab; transform: translateY(-2px); }
+.film-arrow { width: 44px; height: 44px; border: 1px solid #ffffff80; }
+.film-arrow:hover { background: #ffffff30; }
+@media (max-width: 767px) {
+  .cinema { min-height: clamp(620px, 90svh, 850px); }
+  .cinema > img { object-position: 71% center; }
+  .cinema::after {
+    background: linear-gradient(180deg, #09131190, transparent 18%, #08111018 32%, #05110fe0 100%);
+  }
+  .cinema > .container-edit > div:first-child { justify-content: flex-end; padding-bottom: 64px; }
+  .cinema h1 { font-size: clamp(42px, 12vw, 64px); margin: 16px 0; }
+  .buy-film { gap: 10px; padding: 0 20px; min-height: 50px; font-size: 15px; }
+}
+@media (max-width: 374px) {
+  .film-count { display: none; }
+}
+
+header:not(.film-nav) { background: var(--canvas); }
+header nav button:not([aria-expanded]) { border-radius: 999px; }
+header nav a:hover, footer :is(a,button):hover { color: var(--primary); }
+[data-slot="accordion-trigger"][data-state="open"],
+[data-slot="accordion-trigger"] svg { color: var(--primary); }
+[data-slot="dialog-close"][aria-label] { padding: 12px; top: 10px; right: 10px; }
+:focus-visible { outline-color: var(--primary); }
+.film-label {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font: 12px/1.5 ui-monospace, monospace;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: 16px;
+}
+.film-label::before { content: ""; width: 36px; height: 1px; background: currentColor; }
+.landing main h2 {
+  font-size: clamp(26px, 3vw, 44px);
+  color: var(--ink);
+  font-weight: 600;
+  letter-spacing: -.035em;
+  line-height: 1.25;
+}
+.film-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 16px;
+  margin-bottom: clamp(24px, 3vw, 40px);
+}
+.film-heading > p { color: var(--muted); font-size: 14px; }
+.film-offer, .bg-surface-dark.text-on-dark {
+  --ink: #faf9f5;
+  --primary: #ffdb85;
+}
+.film-offer {
+  background: linear-gradient(90deg, #050b0bf7, #081211ce 55%, #08121183),
+              url("/stills/night.webp") 70% center / cover;
+}
+@media (max-width: 767px) {
+  .film-heading { flex-direction: column; align-items: start; gap: 10px; }
+  .film-offer { background-image: linear-gradient(#06100fd1, #06100fe8), url("/stills/night.webp"); }
+}
+
+:root[data-theme="light"] .film-nav {
+  background: #faf9f5ef;
+  backdrop-filter: blur(16px);
+}
+:root[data-theme="light"] .film-nav nav :is(a, .theme-toggle, button[aria-expanded]) { color: var(--ink); }
+:root[data-theme="light"] .film-nav nav button.bg-primary { background: var(--ink); color: white; }
+.film-nav nav .theme-toggle:hover { background: #8883; }
+html:has(.reel-dialog[open]) { overflow: hidden; }
+.reel-dialog {
+  margin: auto;
+  width: min(1100px, 96vw, calc((96dvh - 48px) * 16 / 9));
+  color: white;
+  background: transparent;
+  color-scheme: dark;
+}
+.reel-dialog::backdrop { background: #030607f2; backdrop-filter: blur(12px); }

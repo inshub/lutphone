@@ -58,13 +58,13 @@ export const FAQS: FaqItem[] = [
 export function FaqSection() {
   return (
     <section id="faq" className="section-pad bg-canvas">
-      <div className="container-edit">
-        <div className="mx-auto mb-8 max-w-2xl text-center md:mb-12">
-          <p className="eyebrow mb-4">常见问题</p>
-          <h2 className="text-display-md text-ink">你可能想知道的</h2>
+      <div className="container-edit grid items-start gap-8 lg:grid-cols-[1fr_2fr] lg:gap-16">
+        <div className="lg:sticky lg:top-28">
+          <p className="film-label">FAQ</p>
+          <h2>常见问题</h2>
         </div>
 
-        <div className="mx-auto max-w-3xl">
+        <div className="border-t border-hairline">
           <Accordion type="single" collapsible className="w-full">
             {FAQS.map((faq, idx) => (
               <AccordionItem key={idx} value={`item-${idx}`}>

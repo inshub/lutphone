@@ -20,13 +20,13 @@ const buttonVariants = cva(
       variant: {
         // 近黑实心主 CTA (DESIGN button-primary)
         default:
-          "bg-primary text-on-primary rounded-lg px-6 py-3 text-base shadow-sm hover:bg-primary/88 active:bg-primary-active",
+          "bg-primary text-on-primary rounded-full px-6 py-3 text-base shadow-sm hover:bg-primary/88 active:bg-primary-active",
         // 白描边次要按钮 (DESIGN button-secondary)
         secondary:
-          "bg-canvas text-ink rounded-lg px-6 py-3 text-base border border-hairline shadow-xs hover:border-ink/30 hover:bg-surface-soft",
+          "bg-canvas text-ink rounded-full px-6 py-3 text-base border border-hairline shadow-xs hover:border-ink/30 hover:bg-surface-soft",
         // 深色卡上的白按钮 (DESIGN button-secondary-on-dark)
         outline:
-          "bg-canvas text-ink rounded-lg px-6 py-3 text-base border border-transparent shadow-xs hover:bg-canvas/90",
+          "bg-canvas text-ink rounded-full px-6 py-3 text-base border border-transparent shadow-xs hover:bg-canvas/90",
         // 价格区药丸按钮 (DESIGN button-pricing-pill)
         pricing:
           "bg-canvas text-pricing-ink rounded-pill px-6 py-3 text-base shadow-xs",

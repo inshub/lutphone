@@ -82,10 +82,28 @@ export function BeforeAfterSlider({
 
   return (
     <div className={className}>
+      <div className="mb-7 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+        <div>
+          <p className="film-label">Before / After</p>
+          <h2>调色前后</h2>
+          <p className="mt-2 text-sm text-muted">左右拖动，查看色彩变化</p>
+        </div>
+        <div role="group" aria-label="切换对比场景" className="grid grid-cols-4 gap-2 md:gap-4">
+          {scenes.map((item) => (
+            <button key={item.id} type="button" aria-pressed={item.id === scene.id}
+              onClick={() => { setSceneId(item.id); setPos(50); }}
+              className="group cursor-pointer text-xs text-muted aria-pressed:font-semibold aria-pressed:text-primary md:w-32">
+              <img src={`/compare/${item.id}-after-960.webp`} alt="" loading="lazy"
+                className="mb-2 h-12 w-full rounded-sm object-cover opacity-70 transition-opacity group-hover:opacity-100 group-aria-pressed:opacity-100 group-aria-pressed:ring-2 group-aria-pressed:ring-primary group-aria-pressed:ring-offset-canvas group-aria-pressed:ring-offset-2 md:h-16" />
+              {item.label}
+            </button>
+          ))}
+        </div>
+      </div>
       <div
         ref={frameRef}
         className={cn(
-          "relative aspect-[4/3] touch-pan-y overflow-hidden rounded-lg border border-hairline bg-surface-dark shadow-sm select-none sm:aspect-[16/9]",
+          "relative aspect-[4/3] touch-pan-y overflow-hidden rounded-lg border border-hairline bg-surface-dark shadow-sm select-none sm:aspect-[2/1]",
           dragging ? "cursor-grabbing" : "cursor-ew-resize",
         )}
         onPointerDown={onPointerDown}
@@ -99,7 +117,7 @@ export function BeforeAfterSlider({
           {...imgProps}
           {...srcOf(scene.id, "after")}
           alt={scene.alt}
-          fetchPriority="high"
+          loading="lazy"
           className="absolute inset-0 block h-full w-full object-cover"
         />
         {/* Before: 原片, 按滑块位置裁切 */}
@@ -108,6 +126,7 @@ export function BeforeAfterSlider({
           {...imgProps}
           {...srcOf(scene.id, "before")}
           alt=""
+          loading="lazy"
           aria-hidden
           className="absolute inset-0 block h-full w-full object-cover"
           style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}
@@ -117,7 +136,7 @@ export function BeforeAfterSlider({
         <span className="pointer-events-none absolute top-3 left-3 rounded-sm bg-black/55 px-2 py-1 text-xs font-medium text-white backdrop-blur-sm">
           {scene.beforeLabel}
         </span>
-        <span className="pointer-events-none absolute top-3 right-3 rounded-sm bg-white/90 px-2 py-1 text-xs font-medium text-ink">
+        <span className="pointer-events-none absolute top-3 right-3 rounded-sm bg-primary px-2 py-1 text-xs font-medium text-on-primary">
           {/* 链式 LUT ("A + B") 在小屏只显示最终风格, 避免与左侧角标相撞 */}
           {scene.lutName.includes(" + ") ? (
             <>
@@ -131,7 +150,7 @@ export function BeforeAfterSlider({
 
         {/* 分割线 + 把手 */}
         <div
-          className="pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 bg-white shadow-[0_0_12px_rgba(0,0,0,0.35)]"
+          className="pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 bg-primary shadow-[0_0_12px_rgba(0,0,0,0.35)]"
           style={{ left: `${pos}%` }}
         />
         <div
@@ -144,7 +163,7 @@ export function BeforeAfterSlider({
           aria-valuetext={`原片占 ${Math.round(pos)}%`}
           onKeyDown={onKeyDown}
           className={cn(
-            "absolute top-1/2 flex size-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-ink shadow-lg transition-transform",
+            "absolute top-1/2 flex size-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-primary text-on-primary shadow-lg transition-transform",
             dragging && "scale-110",
           )}
           style={{ left: `${pos}%` }}
@@ -153,37 +172,9 @@ export function BeforeAfterSlider({
         </div>
       </div>
 
-      {/* 场景切换 + 说明 */}
-      <div className="mt-4 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
-        {/* 移动端单行横滑, 不再折成两行挤占首屏 */}
-        <div
-          className="scrollbar-none scroll-fade-x -mx-6 flex snap-x scroll-px-6 gap-2 overflow-x-auto px-6 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:[mask-image:none]"
-          role="group"
-          aria-label="切换对比场景"
-        >
-          {scenes.map((s) => (
-            <button
-              key={s.id}
-              type="button"
-              onClick={() => setSceneId(s.id)}
-              aria-pressed={s.id === scene.id}
-              className={cn(
-                "min-h-10 shrink-0 snap-start cursor-pointer rounded-full border px-4 text-sm whitespace-nowrap transition-colors active:scale-[0.97] sm:min-h-9 sm:px-3.5",
-                s.id === scene.id
-                  ? "border-ink bg-ink text-on-dark"
-                  : "border-hairline text-body hover:border-ink/30",
-              )}
-            >
-              {s.label}
-            </button>
-          ))}
-        </div>
-        <p className="text-xs leading-relaxed text-muted">
-          {scene.synthetic
-            ? "成片为 LUT 实际输出 · Log 原片由普通照片按 Apple Log 曲线换算"
-            : "成片为 LUT 实际输出 · 左右拖动查看差异"}
-        </p>
-      </div>
+      <p className="mt-3 text-center text-xs text-muted">
+        {scene.synthetic ? "原片由照片模拟 Apple Log · 成片为 LUT 实际输出" : "成片为 LUT 实际输出"}
+      </p>
     </div>
   );
 }

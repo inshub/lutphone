@@ -23,7 +23,7 @@ export function Footer({ onBuy }: { onBuy: () => void }) {
               LUTphone
             </Link>
             <p className="text-body-md text-muted mt-3 max-w-sm leading-relaxed md:mt-4">
-              为 iPhone 影像创作者准备的 LUT 全库，覆盖 Apple Log 还原、富士色彩、经典胶片库存与日系电影色。
+              iPhone LUT Collection
             </p>
           </div>
 
@@ -32,12 +32,12 @@ export function Footer({ onBuy }: { onBuy: () => void }) {
             <h2 className="text-label-md text-ink mb-2 md:mb-3">产品</h2>
             <ul className="space-y-0.5">
               <li>
-                <a href="/#filters" className="text-body-md text-body hover:text-ink inline-flex min-h-9 items-center transition-colors">
-                  滤镜清单
+                <a href="/#filters" className="text-body-md text-body hover:text-ink inline-flex min-h-11 items-center transition-colors">
+                  风格库
                 </a>
               </li>
               <li>
-                <Link to="/blackmagic-camera-lut-guide/" className="text-body-md text-body hover:text-ink inline-flex min-h-9 items-center transition-colors">
+                <Link to="/blackmagic-camera-lut-guide/" className="text-body-md text-body hover:text-ink inline-flex min-h-11 items-center transition-colors">
                   Blackmagic 教程
                 </Link>
               </li>
@@ -45,7 +45,7 @@ export function Footer({ onBuy }: { onBuy: () => void }) {
                 <button
                   type="button"
                   onClick={onBuy}
-                  className="text-body-md text-body hover:text-ink inline-flex min-h-9 cursor-pointer items-center transition-colors"
+                  className="text-body-md text-body hover:text-ink inline-flex min-h-11 cursor-pointer items-center transition-colors"
                 >
                   购买全库
                 </button>
@@ -58,19 +58,19 @@ export function Footer({ onBuy }: { onBuy: () => void }) {
             <h2 className="text-label-md text-ink mb-2 md:mb-3">支持</h2>
             <ul className="space-y-0.5">
               <li>
-                <a href="/#faq" className="text-body-md text-body hover:text-ink inline-flex min-h-9 items-center transition-colors">
+                <a href="/#faq" className="text-body-md text-body hover:text-ink inline-flex min-h-11 items-center transition-colors">
                   常见问题
                 </a>
               </li>
               <li>
-                <Link to="/download/" className="text-body-md text-body hover:text-ink inline-flex min-h-9 items-center transition-colors">
+                <Link to="/download/" className="text-body-md text-body hover:text-ink inline-flex min-h-11 items-center transition-colors">
                   我的下载
                 </Link>
               </li>
               <li>
                 <a
                   href="mailto:85727637@qq.com"
-                  className="text-body-md text-body hover:text-ink inline-flex min-h-9 items-center transition-colors"
+                  className="text-body-md text-body hover:text-ink inline-flex min-h-11 items-center transition-colors"
                 >
                   联系客服
                 </a>
@@ -83,12 +83,12 @@ export function Footer({ onBuy }: { onBuy: () => void }) {
             <h2 className="text-label-md text-ink mb-2 md:mb-3">条款</h2>
             <ul className="space-y-0.5">
               <li>
-                <a href="/#faq" className="text-body-md text-body hover:text-ink inline-flex min-h-9 items-center transition-colors">
+                <a href="/#faq" className="text-body-md text-body hover:text-ink inline-flex min-h-11 items-center transition-colors">
                   个人使用许可
                 </a>
               </li>
               <li>
-                <a href="/#faq" className="text-body-md text-body hover:text-ink inline-flex min-h-9 items-center transition-colors">
+                <a href="/#faq" className="text-body-md text-body hover:text-ink inline-flex min-h-11 items-center transition-colors">
                   退款说明
                 </a>
               </li>
