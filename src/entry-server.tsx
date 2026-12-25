@@ -11,6 +11,7 @@ import { StaticRouter } from "react-router-dom";
 
 import App from "@/App";
 import { FAQS } from "@/components/sections/FaqSection";
+import { PROMO_VIDEO } from "@/components/sections/PromoVideo";
 import { GUIDE_STEPS } from "@/pages/BlackmagicLutGuidePage";
 import { TOTAL_LUT_COUNT } from "@/lib/luts";
 import { PRICE } from "@/lib/pricing";
@@ -72,6 +73,18 @@ export function jsonLd(url: string): Record<string, unknown> {
             url: `${SITE}/#pricing`,
             seller: { "@id": `${SITE}/#org` },
           },
+        },
+        {
+          "@type": "VideoObject",
+          "@id": `${SITE}/#video`,
+          name: "LUTphone 宣传片：20 秒看懂 iPhone LUT 调色",
+          description: "Apple Log 灰片经 LUTphone 还原、富士胶片模拟与日系电影色 LUT 调色后的效果演示。",
+          thumbnailUrl: `${SITE}${PROMO_VIDEO.poster}`,
+          contentUrl: `${SITE}${PROMO_VIDEO.src1080}`,
+          uploadDate: "2026-12-12",
+          duration: `PT${PROMO_VIDEO.duration}S`,
+          inLanguage: "zh-CN",
+          publisher: { "@id": `${SITE}/#org` },
         },
         {
           "@type": "FAQPage",
